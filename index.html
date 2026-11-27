@@ -193,15 +193,14 @@
 
             <div class="hero-roles">
                 <span class="role-tag">SRE</span>
+                <span class="role-tag">DevOps</span>
                 <span class="role-tag">Azure &amp; OpenShift</span>
-                <span class="role-tag">Incident Response</span>
                 <span class="role-tag">Automation &amp; Toil Reduction</span>
             </div>
 
             <p class="hero-statement">
-                12+ years in Canadian banking technology — from 24×7 command-centre monitoring and cheque clearing,
-                to technical lead for national branch support, to production support for ~200 Helm and image-based
-                microservices on Azure and OpenShift (progressed into ARE / SRE mid-2026).
+                <span class="hero-hook">I keep brokerage platforms shipping — and recovering — when money is on the line.</span>
+                <span class="hero-arc">12+ years in Canadian banking tech: 24×7 command centre and cheque clearing → tech lead for national branch support → production support for ~200 Helm/image microservices on Azure and OpenShift → ARE / SRE mid-2026.</span>
             </p>
 
             <div class="hero-metrics">
@@ -240,12 +239,12 @@
             <div class="about-layout">
                 <div class="about-left">
                     <p class="sec-eyebrow">// about</p>
-                    <h2 class="sec-heading">SRE that keeps<br>production steady</h2>
-                    <p class="about-body">
-                        I started in enterprise IT supporting cheque clearing infrastructure — systems where downtime has direct financial consequences. That environment built a discipline: understand the system deeply, resolve the incident properly, then automate or harden so it cannot recurse.
+                    <h2 class="sec-heading">Steady platforms.<br>Fewer 3 a.m. surprises.</h2>
+                    <p class="about-body about-hook">
+                        Banking prod taught me early: understand the system, restore the service, then make sure it cannot recurse.
                     </p>
                     <p class="about-body">
-                        Over 12 years in Canadian banking technology I've progressed from 24×7 monitoring in CIBC's Global Command Centre, to Technical Lead for Branch Support Operations nationally, to Direct Investing &amp; Advice in June 2023 as production support for ~200 Helm and image-based microservices on Azure and OpenShift — with the role progressing into application reliability (ARE) / app-side SRE mid-2026. The pattern is the same — deep system knowledge, methodical problem-solving, and relentless automation of anything manual.
+                        12+ years in Canadian banking technology — Global Command Centre and cheque clearing, tech lead for national branch support, then DI&amp;A production support for ~200 Helm/image microservices on Azure and OpenShift. Mid-2026 the same seat progressed into ARE / app-side SRE, with day-to-day platform work that sits alongside DevOps: pipelines, delivery platforms, and keeping Online Brokerage Kubernetes shipping safely.
                     </p>
 
                     <div class="how-i-work">
@@ -254,6 +253,7 @@
                             <li>Peer-review Production changes and keep change documentation auditable — push back when a release is rushed or under-tested.</li>
                             <li>If a task runs more than twice, automate it (pipelines, Ansible, Bash) so the next shift inherits less toil.</li>
                             <li>On incidents: restore first, then follow through so the same failure does not return.</li>
+                            <li>Own the delivery platforms the apps run on — Helm/image pipelines, GitHub, OpenShift — not only the pager after they break.</li>
                             <li>Treat TLS, RBAC, and environment integrity as part of reliability — not afterthoughts — in regulated banking prod.</li>
                         </ul>
                     </div>
@@ -300,6 +300,7 @@
                             <span class="domain-tag">OpenShift</span>
                             <span class="domain-tag">Helm</span>
                             <span class="domain-tag">Azure DevOps</span>
+                            <span class="domain-tag">GitHub Enterprise Cloud</span>
                             <span class="domain-tag">Ansible</span>
                             <span class="domain-tag">Grafana</span>
                             <span class="domain-tag">Istio</span>
@@ -324,7 +325,23 @@
 
                 <div class="project-card featured reveal">
                     <div class="project-header">
-                        <span class="project-id">WORK-001 · Delivery</span>
+                        <span class="project-id">WORK-001 · Platform</span>
+                        <span class="project-metric">GHEC adoption</span>
+                    </div>
+                    <h3 class="project-title">GitHub Enterprise Cloud for Online Brokerage K8s</h3>
+                    <div class="case-body">
+                        <p><span class="case-k">Context</span> Online Brokerage Kubernetes delivery needed a simpler, faster path across the app space / portfolio.</p>
+                        <p><span class="case-k">What I did</span> Drove adoption of GitHub Enterprise Cloud in the app space, aligning delivery workflows for Online Brokerage Kubernetes.</p>
+                        <p><span class="case-k">Result</span> Vastly simplified and accelerated Online Brokerage Kubernetes delivery processes.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span>GitHub Enterprise Cloud</span><span>Kubernetes</span><span>Online Brokerage</span><span>DevOps</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-id">WORK-002 · Delivery</span>
                         <span class="project-metric">10 min → &lt;1 min</span>
                     </div>
                     <h3 class="project-title">Reusable Helm / image deploy pipeline</h3>
@@ -340,7 +357,7 @@
 
                 <div class="project-card reveal">
                     <div class="project-header">
-                        <span class="project-id">WORK-002 · Toil</span>
+                        <span class="project-id">WORK-003 · Toil</span>
                         <span class="project-metric">7–10 hrs / week</span>
                     </div>
                     <h3 class="project-title">BAU health checks &amp; automation</h3>
@@ -356,7 +373,7 @@
 
                 <div class="project-card reveal">
                     <div class="project-header">
-                        <span class="project-id">WORK-003 · Unblock</span>
+                        <span class="project-id">WORK-004 · Unblock</span>
                         <span class="project-metric">Helm secret &gt; 1 MiB</span>
                     </div>
                     <h3 class="project-title">Production Helm release-secret fix</h3>
@@ -372,7 +389,7 @@
 
                 <div class="project-card reveal">
                     <div class="project-header">
-                        <span class="project-id">WORK-004 · Network</span>
+                        <span class="project-id">WORK-005 · Network</span>
                         <span class="project-metric">ADF noise stopped</span>
                     </div>
                     <h3 class="project-title">ADF JWT failures → missing NSG</h3>
@@ -437,10 +454,11 @@
                             </div>
                         </div>
                         <h3 class="exp-title">Consultant — Production Support → ARE / SRE</h3>
-                        <p class="exp-sub">Direct Investing &amp; Advice · Azure / OpenShift · production support from 2023-06; progressed into ARE / app-side SRE mid-2026</p>
-                        <p class="exp-headline">Headline: ~200 microservices · 7–10 hrs/week toil cut · Production peer review &amp; on-call · see <a href="#projects">Selected work</a></p>
-                        <p class="exp-desc">Joined DI&amp;A in June 2023 in production application support on Azure and OpenShift for ~200 Helm/image microservices (5 UAT, 2 PTE, Pilot, Production; OBR, WMAS, FTSi/FTOL). Role progressed into ARE / app-side SRE mid-2026. First point of escalation; own change documentation and Production peer review; on-call one week primary and one week secondary each 5-week rotation.</p>
+                        <p class="exp-sub">Direct Investing &amp; Advice · Azure / OpenShift · DevOps-aligned platform work · production support from 2023-06; ARE / app-side SRE mid-2026</p>
+                        <p class="exp-headline">Headline: ~200 microservices · GHEC adoption for Online Brokerage K8s · 7–10 hrs/week toil cut · see <a href="#projects">Selected work</a></p>
+                        <p class="exp-desc">Joined DI&amp;A in June 2023 in production application support on Azure and OpenShift for ~200 Helm/image microservices (5 UAT, 2 PTE, Pilot, Production; OBR, WMAS, FTSi/FTOL). Role progressed into ARE / app-side SRE mid-2026, with day-to-day platform and delivery work that aligns with DevOps. First point of escalation; own change documentation and Production peer review; on-call one week primary and one week secondary each 5-week rotation.</p>
                         <ul class="exp-bullets">
+                            <li>Drove adoption of GitHub Enterprise Cloud in the app space / portfolio, vastly simplifying and accelerating Online Brokerage Kubernetes delivery processes</li>
                             <li>Reusable Azure DevOps Helm/image pipelines with env values files (~10 min → &lt;1 min); GitHub microservice PRs, Azure Repos pipeline PRs; Production peer review</li>
                             <li>Eight BAU automations (YAML/Ansible/Bash/PowerShell) — two daily health checks 30–45 min → &lt;2 min (~7–10 hrs/week); six others 60+ min → &lt;2 min</li>
                             <li>Grafana (Loki, Prometheus, Thanos, Redis, Infinity, Dynatrace) + Azure Monitor/KQL; defining SLIs/SLOs/error budgets with teams</li>
@@ -448,7 +466,7 @@
                             <li>DI&amp;A chatbot DEV→Production with no critical post-release incidents; TLS ownership on OpenShift/Istio; mentored six engineers (~50% faster ramp-up)</li>
                         </ul>
                         <div class="tech-chips">
-                            <span title="Azure cloud platform">Azure</span><span title="Container orchestration">OpenShift</span><span>Helm</span><span>Istio</span><span>Azure DevOps</span><span>Ansible</span><span>Grafana</span><span>Azure Monitor</span><span>KQL</span><span>GitHub</span><span>Azure Repos</span><span>JFrog Artifactory</span><span>CyberArk</span><span>RHEL</span>
+                            <span title="Azure cloud platform">Azure</span><span title="Container orchestration">OpenShift</span><span>Helm</span><span>Istio</span><span>Azure DevOps</span><span>GitHub Enterprise Cloud</span><span>Ansible</span><span>Grafana</span><span>Azure Monitor</span><span>KQL</span><span>Azure Repos</span><span>JFrog Artifactory</span><span>CyberArk</span><span>RHEL</span>
                         </div>
                     </div>
                 </div>
@@ -793,7 +811,7 @@
                 <div class="contact-left">
                     <p class="sec-eyebrow">// contact</p>
                     <h2 class="contact-heading">Let's keep<br>production steady.</h2>
-                    <p class="contact-sub">Open to SRE roles on Azure / OpenShift, as well as consulting engagements in financial-services infrastructure.</p>
+                    <p class="contact-sub">Open to SRE and DevOps-aligned roles on Azure / OpenShift, as well as consulting engagements in financial-services infrastructure.</p>
 
                     <div class="contact-actions">
                         <a href="#" id="emailCta" class="btn-primary">Email me</a>
@@ -839,7 +857,7 @@
                         <div class="lc-body">
                             <div class="lc-row">
                                 <span class="lc-key">role</span>
-                                <span class="lc-val">SRE · Azure / OpenShift</span>
+                                <span class="lc-val">SRE · DevOps-aligned · Azure / OpenShift</span>
                             </div>
                             <div class="lc-row">
                                 <span class="lc-key">domain</span>
@@ -906,13 +924,11 @@
     <footer class="footer">
         <div class="footer-inner">
             <div class="footer-left">
-                <span class="footer-brand">Utkarsh Desai</span>
-                <span class="footer-sub">SRE · Toronto, ON</span>
+                <span class="footer-copy">© <span id="currentYear"></span> Utkarsh Desai</span>
+                <span class="footer-sub">Brewed in Toronto, mostly after midnight.</span>
             </div>
             <div class="footer-right">
                 <span class="footer-uptime" id="footerUptime">uptime: calculating…</span>
-                <span class="footer-sep">·</span>
-                <span class="footer-copy">© <span id="currentYear"></span></span>
                 <span class="footer-sep">·</span>
                 <a href="https://en.wikipedia.org/wiki/Swatch_Internet_Time" target="_blank" rel="noopener noreferrer" class="footer-swatch" title="Swatch Internet Time">
                     @<span id="footerSwatch">000.00</span> BMT

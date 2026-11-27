@@ -485,8 +485,22 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
 .hero-statement {
     font-size: clamp(.92rem, 1.5vw, 1.05rem);
     font-weight: 300; color: var(--text-muted);
-    line-height: 1.8; max-width: 600px;
+    line-height: 1.8; max-width: 620px;
     margin-bottom: 2.25rem;
+    display: flex; flex-direction: column; gap: .75rem;
+}
+.hero-hook {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 500; color: var(--text);
+    line-height: 1.45; letter-spacing: -.01em;
+}
+.hero-arc {
+    font-size: clamp(.85rem, 1.4vw, .95rem);
+    color: var(--text-muted); line-height: 1.7;
+}
+.about-hook {
+    font-size: 1.02rem; font-weight: 400; color: var(--text);
+    line-height: 1.65;
 }
 
 .hero-metrics {
@@ -1179,11 +1193,12 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     max-width: var(--max-w); margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem;
 }
-.footer-left { display: flex; flex-direction: column; gap: .12rem; }
-.footer-brand { font-size: .8rem; font-weight: 600; color: var(--text); }
+.footer-left { display: flex; flex-direction: column; gap: .2rem; }
+.footer-copy { font-size: .8rem; font-weight: 600; color: var(--text); }
 .footer-sub {
     font-family: var(--font-mono);
     font-size: .68rem; color: var(--text-dim);
+    font-style: italic;
 }
 .footer-right {
     display: flex; align-items: center; gap: .55rem;
