@@ -15,5 +15,5 @@ Then open http://127.0.0.1:8000/ — do not open `index.html` directly from disk
 ## Résumé
 
 - Printable page: [`/resume.html`](./resume.html) — **Print or save as PDF** uses the browser print dialog
-- Static download: [`Utkarsh-Desai-Resume.pdf`](./Utkarsh-Desai-Resume.pdf) (Cloud Engineering / reliability framing; phone & clearance omitted)
+- Static download: [`Utkarsh-Desai-Resume.pdf`](./Utkarsh-Desai-Resume.pdf)
 - Also linked from Contact and the ⌘K palette (`resume` / `resume pdf`)
