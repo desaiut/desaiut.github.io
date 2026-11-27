@@ -466,15 +466,15 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     font-family: var(--font-mono);
     font-size: .78rem; color: var(--accent);
     letter-spacing: .01em;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
     padding-left: .75rem;
     border-left: 2px solid var(--accent);
     max-width: 520px;
 }
 
 .hero-roles {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
-    margin-bottom: 1.25rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .65rem;
+    margin-bottom: 2.35rem;
 }
 .role-tag {
     font-family: var(--font-mono);
@@ -492,8 +492,8 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     font-size: clamp(.92rem, 1.5vw, 1.05rem);
     font-weight: 300; color: var(--text-muted);
     line-height: 1.8; max-width: 620px;
-    margin-bottom: 2.25rem;
-    display: flex; flex-direction: column; gap: .75rem;
+    margin-bottom: 3.5rem;
+    display: flex; flex-direction: column; gap: 1.2rem;
 }
 .hero-hook {
     font-size: clamp(1.05rem, 2vw, 1.25rem);
@@ -1244,16 +1244,21 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     .about-layout   { grid-template-columns: 1fr; gap: 2.5rem; }
     .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
     .hero-bg .float-card { display: none; }
+    /* Topo nodes crowd the name on tablets/phones — keep the hero clear */
+    .topology { display: none; }
     .career-pipeline { justify-content: flex-start; }
-    .topo-line { opacity: .35; }
-    .topo-label { font-size: 10px; fill: #b8c7d8; }
+    .hero-roles { margin-bottom: 1.65rem; }
+    .hero-statement { margin-bottom: 2.5rem; gap: .9rem; }
 }
 @media (max-width: 640px) {
     .nav-links, .nav-swatch, .nav-kbd { display: none; }
     .nav-toggle { display: flex; }
     .hero-inner { padding: 2rem 1.25rem 3.5rem; }
     .hero-terminal { max-width: 100%; }
-    .hero-metrics { border-radius: 6px; }
+    .hero-philosophy { margin-bottom: 1.35rem; }
+    .hero-roles { margin-bottom: 1.5rem; gap: .45rem .55rem; }
+    .hero-statement { margin-bottom: 2.25rem; }
+    .hero-metrics { border-radius: 6px; margin-bottom: 2rem; }
     .hm { padding: .75rem .85rem; }
     .hm-num { font-size: 1.3rem; }
     .section { padding: 4rem 0; }
