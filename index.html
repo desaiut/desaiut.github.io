@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utkarsh Desai — Production Support &amp; Application Reliability</title>
+    <meta name="theme-color" content="#0a0e12">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Utkarsh Desai — Production support and application reliability across Azure and OpenShift. 12+ years in Canadian banking technology at CIBC.">
+    <meta name="author" content="Utkarsh Desai">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Utkarsh Desai — Production Support &amp; Application Reliability">
+    <meta property="og:description" content="12+ years in Canadian banking tech — Azure, OpenShift, Azure DevOps, and production support for ~200 microservices. Based in Toronto, ON.">
+    <meta property="og:locale" content="en_CA">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Utkarsh Desai — Production Support &amp; Application Reliability">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0e12'/><text x='8' y='21' font-family='monospace' font-size='11' fill='%2333ff99'>ud@</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+    <div class="scroll-stages" aria-hidden="true">
+        <span class="stage-label" data-stage="init">Init</span>
+        <span class="stage-label" data-stage="build">Build</span>
+        <span class="stage-label" data-stage="deploy">Deploy</span>
+        <span class="stage-label" data-stage="live">Live</span>
+    </div>
+
+    <!-- Command palette -->
+    <div class="cmd-palette-overlay" id="cmdOverlay" role="dialog" aria-label="Command palette" aria-hidden="true">
+        <div class="cmd-palette">
+            <div class="cmd-palette-input-wrap">
+                <span class="cmd-prompt">&gt;</span>
+                <input type="text" class="cmd-palette-input" id="cmdInput" placeholder="Jump to section…" autocomplete="off" spellcheck="false">
+            </div>
+            <ul class="cmd-palette-list" id="cmdList"></ul>
+            <div class="cmd-palette-hint">↑↓ navigate · Enter select · Esc close</div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="nav-brand">
+                <span class="brand-mark">ud@</span>
+                <span class="brand-name">Utkarsh Desai</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about"      class="nl">about</a></li>
+                <li><a href="#experience" class="nl">experience</a></li>
+                <li><a href="#projects"   class="nl">projects</a></li>
+                <li><a href="#stack"      class="nl">stack</a></li>
+                <li><a href="#contact"    class="nl">contact</a></li>
+            </ul>
+            <div class="nav-aux">
+                <span class="nav-status"><span class="nav-status-dot"></span> operational</span>
+                <span class="nav-swatch" id="swatchTime" title="Swatch Internet Time">@<span class="sw-val">000</span></span>
+                <button class="nav-kbd" id="cmdTrigger" title="Command palette (Ctrl+K)">⌘K</button>
+                <a href="#contact" class="nav-cta">hire me</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about"      class="ml">about</a>
+            <a href="#experience" class="ml">experience</a>
+            <a href="#projects"   class="ml">projects</a>
+            <a href="#stack"      class="ml">stack</a>
+            <a href="#contact"    class="ml">contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="bg-grid"></div>
+            <div class="bg-gradient-radial"></div>
+
+            <!-- Topology diagram -->
+            <div class="topology">
+                <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <line class="topo-line" x1="200" y1="300" x2="450" y2="200"/>
+                    <line class="topo-line" x1="450" y1="200" x2="700" y2="280"/>
+                    <line class="topo-line" x1="700" y1="280" x2="950" y2="180"/>
+                    <line class="topo-line" x1="450" y1="200" x2="500" y2="450"/>
+                    <line class="topo-line" x1="700" y1="280" x2="750" y2="500"/>
+                    <line class="topo-line" x1="500" y1="450" x2="750" y2="500"/>
+                    <line class="topo-line" x1="750" y1="500" x2="1000" y2="420"/>
+                    <rect class="topo-node" x="170" y="280" width="60" height="36" rx="4"/>
+                    <text class="topo-label" x="200" y="302" text-anchor="middle">Grafana</text>
+                    <rect class="topo-node topo-node-accent" x="420" y="180" width="60" height="36" rx="4"/>
+                    <text class="topo-label" x="450" y="202" text-anchor="middle">Azure</text>
+                    <rect class="topo-node topo-node-accent" x="670" y="260" width="70" height="36" rx="4"/>
+                    <text class="topo-label" x="705" y="282" text-anchor="middle">OpenShift</text>
+                    <rect class="topo-node" x="920" y="160" width="70" height="36" rx="4"/>
+                    <text class="topo-label" x="955" y="182" text-anchor="middle">ServiceNow</text>
+                    <rect class="topo-node" x="470" y="430" width="60" height="36" rx="4"/>
+                    <text class="topo-label" x="500" y="452" text-anchor="middle">Ansible</text>
+                    <rect class="topo-node" x="720" y="480" width="60" height="36" rx="4"/>
+                    <text class="topo-label" x="750" y="502" text-anchor="middle">GitHub</text>
+                    <rect class="topo-node" x="970" y="400" width="60" height="36" rx="4"/>
+                    <text class="topo-label" x="1000" y="422" text-anchor="middle">Jaeger</text>
+                </svg>
+            </div>
+
+            <!-- Sparkline metric cards -->
+            <div class="float-card fc1">
+                <div class="fc-header">
+                    <span class="fc-label">MTTR</span>
+                    <span class="fc-status ok">OK</span>
+                </div>
+                <span class="fc-value">↓ 25%</span>
+                <svg class="sparkline" viewBox="0 0 120 28" preserveAspectRatio="none">
+                    <polyline class="line-green area" points="0,24 20,22 40,18 60,14 80,10 100,6 120,4 120,28 0,28"/>
+                    <polyline class="line-green" points="0,24 20,22 40,18 60,14 80,10 100,6 120,4"/>
+                </svg>
+            </div>
+            <div class="float-card fc2">
+                <div class="fc-header">
+                    <span class="fc-label">Automation runs</span>
+                    <span class="fc-status ok">OK</span>
+                </div>
+                <span class="fc-value">30× faster</span>
+                <svg class="sparkline" viewBox="0 0 120 28" preserveAspectRatio="none">
+                    <polyline class="line-orange area" points="0,26 20,24 40,20 60,14 80,8 100,4 120,2 120,28 0,28"/>
+                    <polyline class="line-orange" points="0,26 20,24 40,20 60,14 80,8 100,4 120,2"/>
+                </svg>
+            </div>
+            <div class="float-card fc3">
+                <div class="fc-header">
+                    <span class="fc-label">SLA</span>
+                    <span class="fc-status ok">OK</span>
+                </div>
+                <span class="fc-value">99.99%</span>
+                <svg class="sparkline" viewBox="0 0 120 28" preserveAspectRatio="none">
+                    <polyline class="line-green area" points="0,6 20,5 40,6 60,5 80,4 100,5 120,4 120,28 0,28"/>
+                    <polyline class="line-green" points="0,6 20,5 40,6 60,5 80,4 100,5 120,4"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-inner">
+            <div class="status-strip">
+                <span class="status-dot"></span>
+                <span class="status-ok">All systems operational</span>
+                <span class="status-sep">·</span>
+                <span>Uptime: <span id="heroUptime">12y+</span></span>
+                <span class="status-sep">·</span>
+                <span>Last deploy: <span class="status-ok">successful</span></span>
+                <span class="status-sep">·</span>
+                <span>Toronto, ON</span>
+            </div>
+
+            <h1 class="hero-name">
+                Utkarsh<br>
+                <span class="name-accent">Desai</span>
+            </h1>
+
+            <div class="hero-terminal" aria-label="Terminal demo">
+                <div class="terminal-bar">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">ud@prod — bash</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">ud@prod:~$ </span><span class="terminal-cmd" id="terminalCmd"></span><span class="terminal-cursor"></span>
+                    </div>
+                    <div class="terminal-line terminal-out" id="terminalOut"></div>
+                </div>
+            </div>
+
+            <p class="hero-philosophy">"If it runs more than twice, it should run itself."</p>
+
+            <div class="hero-roles">
+                <span class="role-tag">Production Support</span>
+                <span class="role-tag">Application Reliability</span>
+                <span class="role-tag">Azure &amp; OpenShift</span>
+                <span class="role-tag">Automation &amp; Toil Reduction</span>
+            </div>
+
+            <p class="hero-statement">
+                12+ years in Canadian banking technology — from 24×7 command-centre monitoring and cheque clearing,
+                to technical lead for national branch support, to production support and application reliability
+                for ~200 Helm and image-based microservices on Azure and OpenShift.
+            </p>
+
+            <div class="hero-metrics">
+                <div class="hm">
+                    <span class="hm-num" data-count="12" data-suffix="+">0</span>
+                    <span class="hm-label">Years in production</span>
+                </div>
+                <div class="hm">
+                    <span class="hm-num" data-count="200" data-suffix="+">0</span>
+                    <span class="hm-label">Microservices supported</span>
+                </div>
+                <div class="hm">
+                    <span class="hm-num" data-count="10" data-suffix="h">0</span>
+                    <span class="hm-label">Toil cut / week</span>
+                </div>
+                <div class="hm">
+                    <span class="hm-num" data-count="6" data-suffix="×">0</span>
+                    <span class="hm-label">Purpose Award</span>
+                </div>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#experience" class="btn-primary">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    view experience
+                </a>
+                <a href="#projects" class="btn-outline">view projects</a>
+                <a href="resume.pdf" class="btn-outline" download>
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3M3 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    resume.pdf
+                </a>
+                <a href="#contact" class="btn-outline">get in touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-left">
+                    <p class="sec-eyebrow">// about</p>
+                    <h2 class="sec-heading">Production support that<br>stays reliable</h2>
+                    <p class="about-body">
+                        I started in enterprise IT supporting cheque clearing infrastructure — systems where downtime has direct financial consequences. That environment built a discipline: understand the system deeply, resolve the incident properly, then automate or harden so it cannot recurse.
+                    </p>
+                    <p class="about-body">
+                        Over 12 years in Canadian banking technology I've progressed from 24×7 monitoring in CIBC's Global Command Centre, to Technical Lead for Branch Support Operations nationally, to my current role at Direct Investing &amp; Advice: production support and application reliability for ~200 Helm and image-based microservices on Azure and OpenShift. The pattern is the same — deep system knowledge, methodical problem-solving, and relentless automation of anything manual.
+                    </p>
+
+                    <div class="about-slo">
+                        <p class="slo-label">SLO — Personal mission</p>
+                        <p class="slo-text">Reduce manual toil, shorten MTTR, keep Production auditable, and make the next engineer's shift easier than mine was.</p>
+                    </div>
+
+                    <div class="about-philosophy">
+                        <span class="philosophy-icon">
+                            <svg viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h8M4 14h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="philosophy-text">Support production · Automate toil · Own incidents end-to-end</span>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">ud</div>
+                            <div>
+                                <p class="profile-name">Utkarsh Desai</p>
+                                <p class="profile-title">Consultant · Production Support · CIBC</p>
+                                <p class="profile-loc">
+                                    <svg viewBox="0 0 14 14" fill="none"><path d="M7 1a4 4 0 014 4c0 3-4 8-4 8S3 8 3 5a4 4 0 014-4z" stroke="currentColor" stroke-width="1.2"/><circle cx="7" cy="5" r="1.3" stroke="currentColor" stroke-width="1.2"/></svg>
+                                    Toronto, ON, Canada
+                                </p>
+                            </div>
+                        </div>
+                        <div class="profile-divider"></div>
+                        <div class="profile-stats">
+                            <div class="ps-row">
+                                <span class="ps-key">employer</span>
+                                <span class="ps-val highlight">CIBC</span>
+                            </div>
+                            <div class="ps-row">
+                                <span class="ps-key">since</span>
+                                <span class="ps-val">2013-01</span>
+                            </div>
+                            <div class="ps-row">
+                                <span class="ps-key">education</span>
+                                <span class="ps-val">Sheridan — CompEng Tech</span>
+                            </div>
+                            <div class="ps-row">
+                                <span class="ps-key">certs</span>
+                                <span class="ps-val">AZ-900 · ITIL V3 · RH124/134</span>
+                            </div>
+                            <div class="ps-row">
+                                <span class="ps-key">in progress</span>
+                                <span class="ps-val in-prog">AZ-104 · AZ-400 · EX280</span>
+                            </div>
+                        </div>
+                        <div class="profile-divider"></div>
+                        <div class="profile-domains">
+                            <span class="domain-tag">Azure</span>
+                            <span class="domain-tag">OpenShift</span>
+                            <span class="domain-tag">Helm</span>
+                            <span class="domain-tag">Azure DevOps</span>
+                            <span class="domain-tag">Ansible</span>
+                            <span class="domain-tag">Grafana</span>
+                            <span class="domain-tag">Istio</span>
+                            <span class="domain-tag">Python</span>
+                            <span class="domain-tag">CyberArk</span>
+                            <span class="domain-tag">ServiceNow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section section-alt">
+        <div class="container">
+            <p class="sec-eyebrow">// experience</p>
+            <h2 class="sec-heading">12 years in production</h2>
+
+            <div class="career-pipeline" aria-label="Career progression">
+                <div class="pipeline-stage" data-year="2013">
+                    <div class="pipeline-dot"></div>
+                    <div class="pipeline-year">2013</div>
+                    <div class="pipeline-label">Command Centre</div>
+                </div>
+                <div class="pipeline-stage" data-year="2017">
+                    <div class="pipeline-dot"></div>
+                    <div class="pipeline-year">2017</div>
+                    <div class="pipeline-label">Cheque Support</div>
+                </div>
+                <div class="pipeline-stage" data-year="2019">
+                    <div class="pipeline-dot"></div>
+                    <div class="pipeline-year">2019</div>
+                    <div class="pipeline-label">Tech Lead</div>
+                </div>
+                <div class="pipeline-stage active" data-year="2023">
+                    <div class="pipeline-dot"></div>
+                    <div class="pipeline-year">2023</div>
+                    <div class="pipeline-label">Cloud Prod Support</div>
+                </div>
+            </div>
+
+            <div class="exp-timeline">
+
+                <div class="exp-item reveal">
+                    <div class="exp-stripe"></div>
+                    <div class="exp-card">
+                        <div class="exp-runbook-id">RUNBOOK-2023-001 · Production Application Support</div>
+                        <div class="exp-top">
+                            <div class="exp-meta">
+                                <span class="exp-co">CIBC</span>
+                                <span class="exp-period">2023-06 → present</span>
+                                <span class="exp-loc">Toronto, ON</span>
+                            </div>
+                            <div class="exp-impact">
+                                <span class="impact-label">Toil removed</span>
+                                <span class="impact-val">7–10 hrs / week</span>
+                            </div>
+                        </div>
+                        <h3 class="exp-title">Consultant — Production Application Support</h3>
+                        <p class="exp-sub">Direct Investing &amp; Advice · Application Reliability · Azure / OpenShift</p>
+                        <p class="exp-desc">Production support and application reliability on existing Azure and OpenShift platforms for ~200 Helm and image-based microservices across 5 UAT, 2 PTE, Pilot, and Production. Coverage has included OBR, WMAS, and FTSi/FTOL. First point of escalation for application issues; own change-management documentation and Production peer review; after-hours on-call (one week primary, one week secondary in each 5-week rotation).</p>
+                        <ul class="exp-bullets">
+                            <li>Designed Azure DevOps YAML pipelines for Helm/image microservices, including a reusable pipeline with environment-specific values files (about 10 minutes per deploy to under a minute); peer-review Production deployments so non-production values stay out of Production</li>
+                            <li>Automated eight BAU tasks with Azure DevOps YAML, Ansible, Bash, and PowerShell — two daily health checks dropped from 30–45 minutes to under two minutes, removing about 7–10 hours of toil each week</li>
+                            <li>Unblocked Production Helm releases when the Helm release secret exceeded 1 MiB: worked with CaaS to inspect the secret, cleaned a large certificate folder, and had development move hundreds of JavaScript files into the image</li>
+                            <li>Traced intermittent Azure Data Factory failures on upstream CMTS JWT calls via Integration Runtime logs to a missing NSG rule on one OpenShift region VIP; failures stopped after the fix</li>
+                            <li>Investigated connectivity and prepared NSG requests for 10+ data flows among OpenShift, Data Factory, and Azure services; remediated RBAC on Blob, Key Vault, Data Factory, and SQL</li>
+                            <li>Troubleshoot OpenShift microservices with the console, oc, Kiali, Jaeger, Kibana, Loki, and Azure Monitor; built Grafana dashboards and alerts plus Azure Monitor/KQL suites</li>
+                            <li>Supported UAT and Production deployments of the DI&amp;A chatbot (Azure OpenAI, Redis, Elasticsearch, Azure SQL, OpenShift), including restoring Elasticsearch after a licence expiry without a full reinstall</li>
+                            <li>Go-to for team TLS certificates: request new and renewal certs, install leaf/root/intermediate on OpenShift and Istio, and engage owning teams when a renewal sits on a network hop</li>
+                            <li>Mentored six new team members on Helm deployments, troubleshooting, and automation</li>
+                        </ul>
+                        <div class="tech-chips">
+                            <span title="Azure cloud platform">Azure</span><span title="Container orchestration">OpenShift</span><span>Helm</span><span>Istio</span><span>Azure DevOps</span><span>Ansible</span><span>Grafana</span><span>Azure Monitor</span><span>GitHub</span><span>JFrog Artifactory</span><span>CyberArk</span><span>RHEL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-stripe"></div>
+                    <div class="exp-card">
+                        <div class="exp-runbook-id">RUNBOOK-2019-014 · Branch Support Operations</div>
+                        <div class="exp-top">
+                            <div class="exp-meta">
+                                <span class="exp-co">CIBC</span>
+                                <span class="exp-period">2019-11 → 2023-06</span>
+                                <span class="exp-loc">Toronto, ON</span>
+                            </div>
+                            <div class="exp-impact">
+                                <span class="impact-label">Major incident</span>
+                                <span class="impact-val">100+ branches · 8 hrs</span>
+                            </div>
+                        </div>
+                        <h3 class="exp-title">Technical Lead — Branch Support Operations</h3>
+                        <p class="exp-sub">Team lead · Primary technical escalation · National branch network</p>
+                        <p class="exp-desc">Primary technical escalation point and team lead for Branch Support Operations: BAU, vendor management, change coordination, project delivery, and knowledge-base documentation across CIBC's national branch network.</p>
+                        <ul class="exp-bullets">
+                            <li>Coordinated a multi-vendor SCOM/OpenView incident affecting 100+ branches, aligning six internal teams and external vendors and restoring monitoring visibility in eight hours</li>
+                            <li>Led end-to-end fault isolation for branch network and infrastructure issues with the internal NOC and vendors (including Bell Canada and DXC) on 10+ complex incidents per year</li>
+                            <li>Automated repetitive operational tasks with Ansible, Python, Docker, and Bash, reducing execution time from 30+ minutes to under one minute per task</li>
+                            <li>Trained a new co-op student every 4–8 months on servers, UPS, and vendor processes so they could cover shifts independently within two weeks</li>
+                        </ul>
+                        <div class="tech-chips">
+                            <span>SCOM</span><span>OpenView</span><span>Ansible</span><span>Python</span><span>Docker</span><span>Bash</span><span>ServiceNow</span><span>CyberArk</span><span>PowerShell</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-stripe"></div>
+                    <div class="exp-card">
+                        <div class="exp-runbook-id">INC-2017-089 · Cheque Clearing</div>
+                        <div class="exp-top">
+                            <div class="exp-meta">
+                                <span class="exp-co">IBM / CIBC</span>
+                                <span class="exp-period">2017-04 → 2019-11</span>
+                                <span class="exp-loc">Mississauga, ON</span>
+                            </div>
+                            <div class="exp-impact">
+                                <span class="impact-label">Automation</span>
+                                <span class="impact-val">30+ min → &lt;2 min</span>
+                            </div>
+                        </div>
+                        <h3 class="exp-title">Production Application Support Specialist — Cheque Processing</h3>
+                        <p class="exp-sub">IBM Canada (CIBC client) Sep 2018 – Nov 2019 · CIBC Apr 2017 – Sep 2018</p>
+                        <p class="exp-desc">24×7 production and non-production support for CIBC cheque clearing in a multi-vendor, multi-platform environment covering paper and electronic item processing.</p>
+                        <ul class="exp-bullets">
+                            <li>Supported FIS VisionIP v11.3/v16, xVision, OASIS, Vector, and related systems with post-patching sanity checks</li>
+                            <li>Automated 10 recurring incident types with batch scripts and PowerShell (30+ minutes to under two minutes)</li>
+                            <li>Owned medium-to-high complexity production incidents with L3 and application-development partners, using incident and change management so fixes addressed root cause</li>
+                        </ul>
+                        <div class="tech-chips">
+                            <span>VisionIP v16</span><span>xVision</span><span>OASIS</span><span>Vector</span><span>PowerShell</span><span>ServiceNow</span><span>CyberArk</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exp-item reveal">
+                    <div class="exp-stripe"></div>
+                    <div class="exp-card">
+                        <div class="exp-runbook-id">RUNBOOK-2013-007 · Global Command Centre</div>
+                        <div class="exp-top">
+                            <div class="exp-meta">
+                                <span class="exp-co">CIBC</span>
+                                <span class="exp-period">2013-01 → 2017-04</span>
+                                <span class="exp-loc">Mississauga, ON</span>
+                            </div>
+                            <div class="exp-impact">
+                                <span class="impact-label">Remediation</span>
+                                <span class="impact-val">25% faster MTTR</span>
+                            </div>
+                        </div>
+                        <h3 class="exp-title">Senior Technical Analyst — Global Command Centre</h3>
+                        <p class="exp-sub">24×7 rotational production infrastructure and application support</p>
+                        <p class="exp-desc">24×7 rotational production infrastructure and application support in CIBC's Global Command Centre. First responder for alerts spanning enterprise servers, applications, and network devices.</p>
+                        <ul class="exp-bullets">
+                            <li>Improved incident resolution speed by about 25% through proactive monitoring, catching failures before they became customer-facing outages</li>
+                            <li>Collapsed a two-hour daily reporting process to under a minute with VBA and PowerShell (about 14 engineering hours per week)</li>
+                            <li>Performed daily Integrated Wire Services (IWS) maintenance and health checks so the platform stayed available during business hours</li>
+                        </ul>
+                        <div class="tech-chips">
+                            <span>VMware vSphere</span><span>MS SQL Server</span><span>IWS</span><span>Autosys</span><span>PowerShell</span><span>VBA</span><span>CyberArk</span><span>ServiceNow</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+        <div class="container">
+            <p class="sec-eyebrow">// projects</p>
+            <h2 class="sec-heading">Automation &amp; proof of work</h2>
+
+            <div class="projects-grid">
+
+                <div class="project-card featured reveal">
+                    <div class="project-header">
+                        <span class="project-id">PROJ-001 · Helm deploy pipeline</span>
+                        <span class="project-metric">10 min → &lt;1 min</span>
+                    </div>
+                    <h3 class="project-title">Reusable Azure DevOps Helm Pipeline</h3>
+                    <p class="project-desc">Designed Azure DevOps YAML pipelines for Helm and image-based microservices, including a reusable pipeline that applies environment-specific values files in a single run across UAT, PTE, Pilot, and Production. Cut typical deployment effort from about 10 minutes to under a minute. Azure Repos PRs on pipelines; GitHub PRs for microservice changes; Production peer review keeps non-production values out of Production.</p>
+                    <div class="code-block">
+<pre><span class="cm"># azure-pipelines.yml — environment-specific Helm values</span>
+<span class="kw">- task:</span> <span class="fn">HelmDeploy@0</span>
+  <span class="kw">inputs:</span>
+    <span class="kw">command:</span> <span class="str">upgrade</span>
+    <span class="kw">chartType:</span> <span class="str">FilePath</span>
+    <span class="kw">chartPath:</span> <span class="str">$(ChartPath)</span>
+    <span class="kw">releaseName:</span> <span class="str">$(ReleaseName)</span>
+    <span class="kw">valueFile:</span> <span class="str">values/$(Environment).yaml</span>
+    <span class="kw">arguments:</span> <span class="str">--atomic --timeout 5m</span></pre>
+                    </div>
+                    <div class="project-tags">
+                        <span>Azure DevOps</span><span>Helm</span><span>OpenShift</span><span>YAML</span><span>GitHub</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-id">PROJ-002 · Daily ops automation</span>
+                        <span class="project-metric">30–45 min → &lt;2 min</span>
+                    </div>
+                    <h3 class="project-title">BAU Health Checks &amp; Toil Reduction</h3>
+                    <p class="project-desc">Automated eight recurring BAU tasks with Azure DevOps YAML, Ansible, Bash, and PowerShell. Two daily health-check jobs that used to take 30–45 minutes each now finish in under two minutes, removing about 7–10 hours of toil every week.</p>
+                    <div class="project-tags">
+                        <span>Ansible</span><span>Bash</span><span>Azure DevOps</span><span>PowerShell</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-id">PROJ-003 · Observability</span>
+                        <span class="project-metric">Grafana + Azure Monitor</span>
+                    </div>
+                    <h3 class="project-title">DI&amp;A Dashboards &amp; Alert Suites</h3>
+                    <p class="project-desc">Built Grafana dashboards and alerts on Loki, Prometheus, Thanos, Redis, Infinity, and Dynatrace, alongside Azure Monitor/KQL suites — visibility into OpenShift microservices before end-user impact.</p>
+                    <div class="project-tags">
+                        <span>Grafana</span><span>Loki</span><span>Prometheus</span><span>Azure Monitor</span><span>KQL</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="section section-alt">
+        <div class="container">
+            <p class="sec-eyebrow">// stack</p>
+            <h2 class="sec-heading">Tools &amp; credentials</h2>
+
+            <div class="stack-layout">
+
+                <div class="stack-left">
+
+                    <div class="stack-pillar reveal">
+                        <div class="pillar-header">
+                            <span class="pillar-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v3M10 14v3M3 10h3M14 10h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.3"/></svg></span>
+                            <h3 class="pillar-title">Reliability &amp; Observability</h3>
+                        </div>
+                        <div class="tech-grid">
+                            <div class="tech-tile" data-tip="Dashboards &amp; alerting · Loki, Prometheus, Thanos">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Grafana</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Azure Monitor · KQL · App Insights">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Azure Monitor</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Distributed tracing · Istio">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><span class="tt-fallback">JGR</span></div>
+                                <span>Jaeger</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Service mesh visibility">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><span class="tt-fallback">KIA</span></div>
+                                <span>Kiali</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Log analysis · production">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/elastic/005571" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Kibana</span>
+                            </div>
+                            <div class="tech-tile" data-tip="ITSM · incident &amp; change">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><span class="tt-fallback">SNW</span></div>
+                                <span>ServiceNow</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stack-pillar reveal">
+                        <div class="pillar-header">
+                            <span class="pillar-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.3"/><path d="M8 8h4M8 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+                            <h3 class="pillar-title">Delivery &amp; Automation</h3>
+                        </div>
+                        <div class="tech-grid">
+                            <div class="tech-tile" data-tip="YAML pipelines · Helm deploys">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/azuredevops/0078D4" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Azure DevOps</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Helm charts · values files">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/helm/0F1689" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Helm</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Playbooks · BAU automation">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/ansible/EE0000" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Ansible</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Microservice PRs">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/github/181717" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Shell automation">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Bash</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Scripting · automation">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Python</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stack-pillar reveal">
+                        <div class="pillar-header">
+                            <span class="pillar-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg></span>
+                            <h3 class="pillar-title">Platform &amp; Security</h3>
+                        </div>
+                        <div class="tech-grid">
+                            <div class="tech-tile" data-tip="App Services, ADF, Key Vault, Blob, OpenAI, SQL">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/microsoftazure/0078D4" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Azure</span>
+                            </div>
+                            <div class="tech-tile" data-tip="~200 Helm/image microservices">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/redhatopenshift/EE0000" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>OpenShift</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Service mesh · TLS on gateways">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/istio/466BB0" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>Istio</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Enterprise Linux">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/redhat/EE0000" alt="" width="22" height="22" loading="lazy"></div>
+                                <span>RHEL</span>
+                            </div>
+                            <div class="tech-tile" data-tip="TLS certs · GitHub CD secrets">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><span class="tt-fallback">HV</span></div>
+                                <span>HashiCorp Vault</span>
+                            </div>
+                            <div class="tech-tile" data-tip="Privileged access mgmt">
+                                <span class="tech-badge prod">prod</span>
+                                <div class="tt-icon"><span class="tt-fallback">CA</span></div>
+                                <span>CyberArk</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="stack-right">
+                    <div class="cred-panel reveal">
+                        <div class="cred-panel-header">
+                            <svg viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.3"/><path d="M6 9l2 2 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Certifications
+                        </div>
+                        <ul class="cred-list">
+                            <li class="cred-item">
+                                <div class="ci-dot ci-earned"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Microsoft Certified: Azure Fundamentals</p>
+                                    <p class="ci-meta">Microsoft · AZ-900 — April 2026</p>
+                                </div>
+                            </li>
+                            <li class="cred-item">
+                                <div class="ci-dot ci-earned"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">ITIL V3 Foundation in IT Service Management</p>
+                                    <p class="ci-meta">AXELOS</p>
+                                </div>
+                            </li>
+                            <li class="cred-item">
+                                <div class="ci-dot ci-earned"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Red Hat System Administration I &amp; II</p>
+                                    <p class="ci-meta">Red Hat · RH124 / RH134</p>
+                                </div>
+                            </li>
+                            <li class="cred-item">
+                                <div class="ci-dot ci-earned"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Managing Risk in Information Systems</p>
+                                    <p class="ci-meta">GK3432 — BCP, DRP, CIRT</p>
+                                </div>
+                            </li>
+                            <li class="cred-item">
+                                <div class="ci-dot ci-earned"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Enterprise Design Thinking Practitioner</p>
+                                    <p class="ci-meta">IBM</p>
+                                </div>
+                            </li>
+                            <li class="cred-item in-progress">
+                                <div class="ci-dot ci-prog"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Microsoft Certified: Azure Administrator</p>
+                                    <p class="ci-meta">Microsoft · AZ-104 — In progress</p>
+                                </div>
+                            </li>
+                            <li class="cred-item in-progress">
+                                <div class="ci-dot ci-prog"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Designing and Implementing Microsoft DevOps Solutions</p>
+                                    <p class="ci-meta">Microsoft · AZ-400 — In progress</p>
+                                </div>
+                            </li>
+                            <li class="cred-item in-progress">
+                                <div class="ci-dot ci-prog"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Red Hat Certified OpenShift Administrator</p>
+                                    <p class="ci-meta">Red Hat · EX280 — In progress</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="cred-panel reveal">
+                        <div class="cred-panel-header">
+                            <svg viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6 4 .58-2.9 2.82.68 3.98L9 11l-3.58 1.98.68-3.98L3.2 6.18l4-.58L9 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                            Recognition
+                        </div>
+                        <ul class="cred-list">
+                            <li class="cred-item">
+                                <div class="ci-dot ci-award"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Moment Makers Purpose Award</p>
+                                    <p class="ci-meta">CIBC · 2021–2026</p>
+                                </div>
+                            </li>
+                            <li class="cred-item">
+                                <div class="ci-dot ci-award"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Manager's Choice Award</p>
+                                    <p class="ci-meta">IBM Canada · 1H 2019 — Put the client first</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="cred-panel reveal">
+                        <div class="cred-panel-header">
+                            <svg viewBox="0 0 18 18" fill="none"><path d="M4 14V6l5-3 5 3v8M7 14v-4h6v4" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                            Education
+                        </div>
+                        <ul class="cred-list">
+                            <li class="cred-item">
+                                <div class="ci-dot ci-earned"></div>
+                                <div class="ci-body">
+                                    <p class="ci-name">Computer Engineering Technology — Co-op</p>
+                                    <p class="ci-meta">Sheridan Institute of Technology · Brampton, ON · 2009–2012</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-layout">
+                <div class="contact-left">
+                    <p class="sec-eyebrow">// contact</p>
+                    <h2 class="contact-heading">Let's keep<br>production steady.</h2>
+                    <p class="contact-sub">Open to production support, application reliability, and cloud engineering roles (Azure / OpenShift), as well as consulting engagements in financial-services infrastructure.</p>
+
+                    <div class="contact-actions">
+                        <a href="resume.pdf" class="btn-primary" download>
+                            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3M3 12h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            download resume
+                        </a>
+                        <a href="https://github.com/desaiut" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub →</a>
+                    </div>
+
+                    <div class="contact-channels">
+                        <a href="#" id="emailCard" class="channel" aria-label="Send email">
+                            <div class="ch-icon">
+                                <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 7.5l8 5.5 8-5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                            </div>
+                            <div class="ch-body">
+                                <p class="ch-label">Email</p>
+                                <p class="ch-val" id="emailDisplay">utkarshdesai [at] hotmail.com</p>
+                            </div>
+                            <svg class="ch-arr" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/utkarshhdesai" target="_blank" rel="noopener noreferrer" class="channel">
+                            <div class="ch-icon">
+                                <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 9v5M6.5 6.5v.5M10 14v-2.5a2 2 0 014 0V14M10 9v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                            </div>
+                            <div class="ch-body">
+                                <p class="ch-label">LinkedIn</p>
+                                <p class="ch-val">in/utkarshhdesai</p>
+                            </div>
+                            <svg class="ch-arr" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <a href="https://github.com/desaiut" target="_blank" rel="noopener noreferrer" class="channel">
+                            <div class="ch-icon">
+                                <svg viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 5.58 2 10c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0018 10c0-4.42-3.58-8-8-8z" stroke="currentColor" stroke-width="1.3"/></svg>
+                            </div>
+                            <div class="ch-body">
+                                <p class="ch-label">GitHub</p>
+                                <p class="ch-val">github.com/desaiut</p>
+                            </div>
+                            <svg class="ch-arr" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-right">
+                    <div class="looking-card">
+                        <div class="lc-header">What I'm looking for</div>
+                        <div class="lc-body">
+                            <div class="lc-row">
+                                <span class="lc-key">role</span>
+                                <span class="lc-val">Production Support · Application Reliability · Cloud Engineering</span>
+                            </div>
+                            <div class="lc-row">
+                                <span class="lc-key">domain</span>
+                                <span class="lc-val">Financial services · Regulated environments · Azure / OpenShift</span>
+                            </div>
+                            <div class="lc-row">
+                                <span class="lc-key">location</span>
+                                <span class="lc-val">Hybrid Toronto preferred · Open to remote (Canada)</span>
+                            </div>
+                            <div class="lc-row">
+                                <span class="lc-key">availability</span>
+                                <span class="lc-val">Open to opportunities · Consulting engagements welcome</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expertise-card">
+                        <div class="ec-header">Core expertise</div>
+                        <div class="expertise-items">
+                            <div class="ei">
+                                <div class="ei-icon">
+                                    <svg viewBox="0 0 20 20" fill="none"><path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" stroke="currentColor" stroke-width="1.3"/><path d="M7 9h6M7 13h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                                </div>
+                                <div>
+                                    <p class="ei-title">Production Support &amp; Escalation</p>
+                                    <p class="ei-desc">First point of escalation, after-hours on-call, change management, and root-cause follow-through for mission-critical financial apps</p>
+                                </div>
+                            </div>
+                            <div class="ei">
+                                <div class="ei-icon">
+                                    <svg viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h8M4 14h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                                </div>
+                                <div>
+                                    <p class="ei-title">Automation &amp; Toil Reduction</p>
+                                    <p class="ei-desc">Azure DevOps YAML, Ansible, Bash, and PowerShell — cutting hours of BAU work down to minutes</p>
+                                </div>
+                            </div>
+                            <div class="ei">
+                                <div class="ei-icon">
+                                    <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
+                                </div>
+                                <div>
+                                    <p class="ei-title">Azure &amp; OpenShift</p>
+                                    <p class="ei-desc">Helm/image microservices, Istio TLS, Azure DevOps pipelines, NSG/RBAC, and certificate lifecycle ownership</p>
+                                </div>
+                            </div>
+                            <div class="ei">
+                                <div class="ei-icon">
+                                    <svg viewBox="0 0 20 20" fill="none"><path d="M2 10c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 10h8l3-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                </div>
+                                <div>
+                                    <p class="ei-title">Observability</p>
+                                    <p class="ei-desc">Grafana (Loki, Prometheus, Thanos), Azure Monitor/KQL, Kiali, Jaeger, Kibana</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-left">
+                <span class="footer-brand">Utkarsh Desai</span>
+                <span class="footer-sub">Production Support · Application Reliability · Toronto, ON</span>
+            </div>
+            <div class="footer-right">
+                <span class="footer-uptime" id="footerUptime">uptime: calculating…</span>
+                <span class="footer-sep">·</span>
+                <span class="footer-copy">© <span id="currentYear"></span></span>
+                <span class="footer-sep">·</span>
+                <a href="https://en.wikipedia.org/wiki/Swatch_Internet_Time" target="_blank" rel="noopener noreferrer" class="footer-swatch" title="Swatch Internet Time">
+                    @<span id="footerSwatch">000</span> BMT
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
