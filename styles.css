@@ -219,9 +219,13 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
 .nav-swatch {
     font-family: var(--font-mono);
     font-size: .68rem; color: var(--text-dim);
-    letter-spacing: .06em; cursor: default;
+    letter-spacing: .06em; text-decoration: none;
+    transition: color .2s;
 }
-.sw-val { color: var(--accent); opacity: .8; }
+.nav-swatch:hover { color: var(--accent); }
+.nav-swatch:hover .sw-val { opacity: 1; }
+.sw-val { color: var(--accent); opacity: .8; font-variant-numeric: tabular-nums; }
+#footerSwatch { font-variant-numeric: tabular-nums; }
 .nav-kbd {
     font-family: var(--font-mono);
     font-size: .62rem; color: var(--text-dim);

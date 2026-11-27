@@ -15,9 +15,10 @@
 function getBeats() {
     const now  = new Date();
     const biel = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 3600000);
-    return String(Math.floor(
-        (biel.getHours() * 3600 + biel.getMinutes() * 60 + biel.getSeconds()) / 86.4
-    )).padStart(3, '0');
+    const secs = biel.getHours() * 3600 + biel.getMinutes() * 60
+        + biel.getSeconds() + biel.getMilliseconds() / 1000;
+    const beats = (secs / 86.4) % 1000;
+    return beats.toFixed(2).padStart(6, '0');
 }
 function updateSwatch() {
     const v     = getBeats();
@@ -27,7 +28,7 @@ function updateSwatch() {
     if (ftEl)  ftEl.textContent  = v;
 }
 updateSwatch();
-setInterval(updateSwatch, 1000);
+setInterval(updateSwatch, 100);
 
 // ── UPTIME (since 2013-01-01) ──────────────────────────────────────────────
 const CAREER_START = new Date('2013-01-01T00:00:00');
