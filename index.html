@@ -342,7 +342,7 @@
                 <div class="exp-item reveal">
                     <div class="exp-stripe"></div>
                     <div class="exp-card">
-                        <div class="exp-runbook-id">RUNBOOK-2023-001 · SRE · Direct Investing &amp; Advice</div>
+                        <div class="exp-runbook-id">RUNBOOK-2023-001 · SRE / ARE · Direct Investing &amp; Advice</div>
                         <div class="exp-top">
                             <div class="exp-meta">
                                 <span class="exp-co">CIBC</span>
@@ -355,21 +355,21 @@
                             </div>
                         </div>
                         <h3 class="exp-title">Consultant — SRE</h3>
-                        <p class="exp-sub">Direct Investing &amp; Advice · Azure / OpenShift</p>
-                        <p class="exp-desc">SRE on existing Azure and OpenShift platforms for ~200 Helm and image-based microservices across 5 UAT, 2 PTE, Pilot, and Production. Coverage has included OBR, WMAS, and FTSi/FTOL. First point of escalation for application issues; own change-management documentation and Production peer review; after-hours on-call (one week primary, one week secondary in each 5-week rotation).</p>
+                        <p class="exp-sub">Direct Investing &amp; Advice · Application Reliability (ARE) · Azure / OpenShift</p>
+                        <p class="exp-desc">App-side SRE / application reliability for Direct Investing &amp; Advice on Azure and OpenShift: ~200 Helm and image-based microservices across 5 UAT, 2 PTE, Pilot, and Production (coverage has included OBR / online brokerage, WMAS, and FTSi/FTOL). First point of escalation for application issues; partner with business stakeholders on release impact; own change-management documentation and Production peer review so deployments and incident follow-up stay auditable. After-hours on-call one week primary and one week secondary in each 5-week rotation (pager 2 of every 5 weeks) — triage, restore, and follow through so the same failure does not return.</p>
                         <ul class="exp-bullets">
-                            <li>Designed Azure DevOps YAML pipelines for Helm/image microservices, including a reusable pipeline with environment-specific values files (about 10 minutes per deploy to under a minute); peer-review Production deployments so non-production values stay out of Production</li>
-                            <li>Automated eight BAU tasks with Azure DevOps YAML, Ansible, Bash, and PowerShell — two daily health checks dropped from 30–45 minutes to under two minutes, removing about 7–10 hours of toil each week</li>
-                            <li>Unblocked Production Helm releases when the Helm release secret exceeded 1 MiB: worked with CaaS to inspect the secret, cleaned a large certificate folder, and had development move hundreds of JavaScript files into the image</li>
-                            <li>Traced intermittent Azure Data Factory failures on upstream CMTS JWT calls via Integration Runtime logs to a missing NSG rule on one OpenShift region VIP; failures stopped after the fix</li>
-                            <li>Investigated connectivity and prepared NSG requests for 10+ data flows among OpenShift, Data Factory, and Azure services; remediated RBAC on Blob, Key Vault, Data Factory, and SQL</li>
-                            <li>Troubleshoot OpenShift microservices with the console, oc, Kiali, Jaeger, Kibana, Loki, and Azure Monitor; built Grafana dashboards and alerts plus Azure Monitor/KQL suites</li>
-                            <li>Supported UAT and Production deployments of the DI&amp;A chatbot (Azure OpenAI, Redis, Elasticsearch, Azure SQL, OpenShift), including restoring Elasticsearch after a licence expiry without a full reinstall</li>
-                            <li>Go-to for team TLS certificates: request new and renewal certs, install leaf/root/intermediate on OpenShift and Istio, and engage owning teams when a renewal sits on a network hop</li>
-                            <li>Mentored six new team members on Helm deployments, troubleshooting, and automation</li>
+                            <li>Designed Azure DevOps YAML / manifest-based pipelines that deploy one or many Helm/image microservices in a single run via environment-specific values files (about 10 minutes per deploy to under a minute across UAT, PTE, Pilot, and Production); GitHub for microservice PRs, Azure Repos for pipeline PRs; peer-review Production deployments so non-production values and configs stay out of Production</li>
+                            <li>Automated eight recurring BAU tasks with Azure DevOps YAML, Ansible, Bash, and PowerShell — two daily Bash/Ansible health checks dropped from 30–45 minutes to under two minutes (~7–10 hours of toil removed each week); the other six tasks (about 5–20 runs depending on demand) dropped from 60+ minutes to under two minutes per run</li>
+                            <li>Built Grafana dashboards and alerts on Loki, Prometheus, Thanos, Redis, Infinity, and Dynatrace, plus Azure Monitor/KQL suites, including predictive signals aimed at catching issues before end-user impact; troubleshoot OpenShift microservices with the console, oc, Kiali, Jaeger, Kibana, and Loki</li>
+                            <li>Defining SLIs, SLOs, and error budgets across the microservice estate and working with development teams to publish remaining application metrics so reliability can be measured end to end; formal error-budget policy is the next rollout</li>
+                            <li>Unblocked Production Helm releases when the Helm release secret exceeded 1 MiB: worked with CaaS (kubectl) to inspect the secret, cleaned a large certificate folder, had development move hundreds of JavaScript files into the image, and recommended a single consolidated CA file instead of multiple certificate references inflating the secret</li>
+                            <li>Traced intermittent Azure Data Factory failures on upstream CMTS JWT calls via a week of Integration Runtime logs to one OpenShift region VIP; connectivity tests confirmed a missing NSG rule — failures stopped after the fix. Prepared NSG requests for 10+ data flows among OpenShift, Data Factory, and Azure services; helped fix Key Vault access policies and remediated RBAC on Blob, Key Vault, Data Factory, and SQL, reducing RBAC-related access incidents to near zero</li>
+                            <li>Led the production rollout of the DI&amp;A chatbot (Azure OpenAI, Redis, Elasticsearch, Azure SQL, Key Vault, Blob Storage, OpenShift) from DEV through UAT to Production with no critical post-release incidents; restored Elasticsearch after a licence expiry without a full reinstall</li>
+                            <li>Go-to owner for team TLS certificate operations (new and renewal; leaf, root, and/or intermediate, including partner-issued) on OpenShift and Istio; engage the owning team when a renewal sits on a network hop; leading continuous improvement to standardize certificate management across DI&amp;A microservices</li>
+                            <li>Resolve conflicts by pushing back on rushed or under-tested Production changes and keeping severity-level incidents focused on resolution rather than blame; as a senior team member, mentored six engineers on Helm deployments, troubleshooting, and automation (about 50% faster junior ramp-up) and provided candid feedback for annual performance reviews when requested</li>
                         </ul>
                         <div class="tech-chips">
-                            <span title="Azure cloud platform">Azure</span><span title="Container orchestration">OpenShift</span><span>Helm</span><span>Istio</span><span>Azure DevOps</span><span>Ansible</span><span>Grafana</span><span>Azure Monitor</span><span>GitHub</span><span>JFrog Artifactory</span><span>CyberArk</span><span>RHEL</span>
+                            <span title="Azure cloud platform">Azure</span><span title="Container orchestration">OpenShift</span><span>Helm</span><span>Istio</span><span>Azure DevOps</span><span>Ansible</span><span>Grafana</span><span>Azure Monitor</span><span>KQL</span><span>GitHub</span><span>Azure Repos</span><span>JFrog Artifactory</span><span>CyberArk</span><span>RHEL</span>
                         </div>
                     </div>
                 </div>
