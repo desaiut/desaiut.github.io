@@ -73,24 +73,58 @@ function initSmoothScroll() {
     });
 }
 
-/** IntersectionObserver scroll reveals with staggered siblings. */
+function showReveal(el) {
+    el.classList.add('visible');
+}
+
+/** Cancel the inline HTML fallback once modules successfully boot. */
+function cancelRevealFallback() {
+    if (window.__revealFallback != null) {
+        clearTimeout(window.__revealFallback);
+        window.__revealFallback = null;
+    }
+}
+
+/**
+ * IntersectionObserver scroll reveals with staggered siblings.
+ * Also force-reveals children when a <details> opens — closed details
+ * often never (or only partially) fire intersection callbacks.
+ */
 function initReveal() {
+    cancelRevealFallback();
+
+    if (prefersReducedMotion()) {
+        document.querySelectorAll('.reveal, .exp-item').forEach(showReveal);
+        return;
+    }
+
     const revealObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-            const siblings = [...entry.target.parentElement.children]
-                .filter(el => el.classList.contains('reveal') || el.classList.contains('exp-item'));
+            const parent = entry.target.parentElement;
+            const siblings = parent
+                ? [...parent.children].filter(el =>
+                    el.classList.contains('reveal') || el.classList.contains('exp-item'))
+                : [];
             const idx = siblings.indexOf(entry.target);
-            const delay = prefersReducedMotion() ? 0 : Math.min(idx * 90, 400);
-            setTimeout(() => {
-                entry.target.classList.add('visible');
-            }, delay);
+            const delay = Math.min(Math.max(idx, 0) * 90, 400);
+            setTimeout(() => showReveal(entry.target), delay);
             revealObs.unobserve(entry.target);
         });
     }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal, .exp-item').forEach(el => {
         revealObs.observe(el);
+    });
+
+    document.querySelectorAll('details').forEach(details => {
+        details.addEventListener('toggle', () => {
+            if (!details.open) return;
+            details.querySelectorAll('.reveal, .exp-item').forEach(el => {
+                showReveal(el);
+                revealObs.unobserve(el);
+            });
+        });
     });
 }
 

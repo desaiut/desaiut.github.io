@@ -32,6 +32,19 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/sections.css">
+    <!--
+      Progressive enhancement: .reveal / .exp-item start hidden for motion.
+      ES modules cannot load over file:// (CORS). If modules don't boot,
+      reveal all content so experience / work / stack panels stay readable.
+      js/scroll.js clears this timer when initReveal runs.
+    -->
+    <script>
+        window.__revealFallback = setTimeout(function () {
+            document.querySelectorAll('.reveal, .exp-item').forEach(function (el) {
+                el.classList.add('visible');
+            });
+        }, 1200);
+    </script>
 </head>
 <body data-root="">
 

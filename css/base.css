@@ -300,6 +300,14 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
 /* Soften reveal on already-visible case-study body */
 .case-page .reveal { transition-duration: .55s; }
 
+/* No-JS / print: never leave proof-lane content invisible */
+@media (scripting: none) {
+    .reveal, .exp-item { opacity: 1; transform: none; }
+}
+@media print {
+    .reveal, .exp-item { opacity: 1; transform: none; }
+}
+
 /* ─── VIEW TRANSITIONS (soft, optional) ─── */
 @supports (view-transition-name: none) {
     html.vt-ready {
