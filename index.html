@@ -29,9 +29,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <!--
+      Progressive enhancement: .reveal / .exp-item start hidden for motion.
+      ES modules cannot load over file:// (CORS). If modules don't boot,
+      reveal all content so experience / work / stack panels stay readable.
+      js/scroll.js clears this timer when initReveal runs.
+    -->
+    <script>
+        window.__revealFallback = setTimeout(function () {
+            document.querySelectorAll('.reveal, .exp-item').forEach(function (el) {
+                el.classList.add('visible');
+            });
+        }, 1200);
+    </script>
 </head>
-<body>
+<body data-root="">
 
     <!-- Scroll progress -->
     <div class="scroll-progress" aria-hidden="true">
@@ -69,6 +84,7 @@
                 <li><a href="#experience" class="nl">experience</a></li>
                 <li><a href="#stack"      class="nl">stack</a></li>
                 <li><a href="#contact"    class="nl">contact</a></li>
+                <li><a href="resume.html" class="nl">résumé</a></li>
             </ul>
             <div class="nav-aux">
                 <span class="nav-status"><span class="nav-status-dot"></span> operational</span>
@@ -86,6 +102,7 @@
             <a href="#experience" class="ml">experience</a>
             <a href="#stack"      class="ml">stack</a>
             <a href="#contact"    class="ml">contact</a>
+            <a href="resume.html" class="ml">résumé</a>
         </div>
     </nav>
 
@@ -321,7 +338,7 @@
         <div class="container">
             <p class="sec-eyebrow">// selected work</p>
             <h2 class="sec-heading">Selected work</h2>
-            <p class="sec-lead">Problem → contribution → outcome from DI&amp;A production on Azure and OpenShift. Resume-backed only.</p>
+            <p class="sec-lead">Problem → contribution → outcome from DI&amp;A production on Azure and OpenShift.</p>
 
             <div class="projects-grid">
 
@@ -332,9 +349,9 @@
                     </div>
                     <h3 class="project-title">GitHub Enterprise Cloud for Online Brokerage K8s</h3>
                     <div class="case-body">
-                        <p><span class="case-k">Context</span> Online Brokerage Kubernetes delivery needed a simpler, faster path across the app space / portfolio.</p>
-                        <p><span class="case-k">What I did</span> Drove adoption of GitHub Enterprise Cloud in the app space, aligning delivery workflows for Online Brokerage Kubernetes.</p>
-                        <p><span class="case-k">Result</span> Vastly simplified and accelerated Online Brokerage Kubernetes delivery processes.</p>
+                        <p><span class="case-k">Context</span> Online Brokerage Kubernetes delivery across the app space / portfolio still depended on heavier, slower paths that made day-to-day shipping harder than it needed to be.</p>
+                        <p><span class="case-k">What I did</span> Drove adoption of GitHub Enterprise Cloud in the app space, aligning microservice PR workflows and delivery habits for Online Brokerage Kubernetes alongside the existing Azure DevOps / Azure Repos pipeline model.</p>
+                        <p><span class="case-k">Result</span> Vastly simplified and accelerated Online Brokerage Kubernetes delivery processes across the portfolio.</p>
                     </div>
                     <div class="project-tags">
                         <span>GitHub Enterprise Cloud</span><span>Kubernetes</span><span>Online Brokerage</span><span>DevOps</span>
@@ -348,9 +365,9 @@
                     </div>
                     <h3 class="project-title">Reusable Helm / image deploy pipeline</h3>
                     <div class="case-body">
-                        <p><span class="case-k">Context</span> Deploying Helm and image-based microservices across UAT, PTE, Pilot, and Production was slow and error-prone when done by hand.</p>
-                        <p><span class="case-k">What I did</span> Designed Azure DevOps YAML / manifest-based pipelines that deploy one or many services in a single run with environment-specific values files. GitHub for microservice PRs; Azure Repos for pipeline PRs; peer-review Production so non-production values stay out.</p>
-                        <p><span class="case-k">Result</span> Typical deploy effort cut from about 10 minutes to under a minute across environments.</p>
+                        <p><span class="case-k">Context</span> Deploying Helm and image-based microservices across 5 UAT, 2 PTE, Pilot, and Production was slow and error-prone when done by hand — especially with environment-specific values.</p>
+                        <p><span class="case-k">What I did</span> Designed Azure DevOps YAML / manifest-based pipelines that deploy one or many services in a single run by applying environment-specific values files. GitHub for microservice PRs; Azure Repos PRs on the pipelines; peer-review Production so non-production values and configs stay out.</p>
+                        <p><span class="case-k">Result</span> Typical deploy effort cut from about 10 minutes to under a minute across UAT, PTE, Pilot, and Production.</p>
                     </div>
                     <div class="project-tags">
                         <span>Azure DevOps</span><span>Helm</span><span>OpenShift</span><span>GitHub</span><span>Azure Repos</span>
@@ -364,8 +381,8 @@
                     </div>
                     <h3 class="project-title">BAU health checks &amp; automation</h3>
                     <div class="case-body">
-                        <p><span class="case-k">Context</span> Eight recurring BAU tasks, including two daily health checks, ate large blocks of shift time.</p>
-                        <p><span class="case-k">What I did</span> Automated them with Azure DevOps YAML, Ansible, Bash, and PowerShell — two daily Bash/Ansible health checks plus six demand-driven jobs.</p>
+                        <p><span class="case-k">Context</span> Eight recurring BAU tasks — two daily health checks plus six demand-driven jobs that ran about 5–20 times depending on load — ate large blocks of every shift.</p>
+                        <p><span class="case-k">What I did</span> Automated them with Azure DevOps YAML, Ansible, Bash, and PowerShell: two daily Bash/Ansible health-check jobs and six on-demand pipelines the team can trigger without hand-running the old steps.</p>
                         <p><span class="case-k">Result</span> Health checks 30–45 min → under 2 min (~7–10 hours of toil removed each week); other six tasks 60+ min → under 2 min per run.</p>
                     </div>
                     <div class="project-tags">
@@ -380,10 +397,11 @@
                     </div>
                     <h3 class="project-title">Production Helm release-secret fix</h3>
                     <div class="case-body">
-                        <p><span class="case-k">Context</span> Production Helm releases failed when the Helm release secret exceeded 1 MiB.</p>
-                        <p><span class="case-k">What I did</span> Worked with CaaS (kubectl) to inspect the secret, cleaned a large certificate folder, had development move hundreds of JavaScript files into the image, and recommended a single consolidated CA file.</p>
+                        <p><span class="case-k">Context</span> Production Helm releases failed when the Helm release secret exceeded Kubernetes' ~1 MiB secret-size limit — a hard unblock for shipping.</p>
+                        <p><span class="case-k">What I did</span> Only CaaS has kubectl, so partnered with them to decrypt and inspect the secret. Found the pipeline copying a large certificate folder plus hundreds of JavaScript files in the chart; cleaned the cert folder, moved JS into the image with development, and recommended a single consolidated CA file instead of multiple cert references.</p>
                         <p><span class="case-k">Result</span> Production Helm releases unblocked; secret size brought back under control.</p>
                     </div>
+                    <a class="project-more" href="work/helm-release-secret.html">Read the case study</a>
                     <div class="project-tags">
                         <span>Helm</span><span>OpenShift</span><span>CaaS</span><span>TLS</span>
                     </div>
@@ -396,12 +414,44 @@
                     </div>
                     <h3 class="project-title">ADF JWT failures → missing NSG</h3>
                     <div class="case-body">
-                        <p><span class="case-k">Context</span> Intermittent Azure Data Factory failures on upstream CMTS JWT calls were creating production noise.</p>
-                        <p><span class="case-k">What I did</span> Reviewed Integration Runtime logs for a week, traced failures to one OpenShift region VIP, confirmed a missing NSG rule with connectivity tests, and opened the NSG ticket. Also prepared NSG requests for 10+ data flows and remediated RBAC on Blob, Key Vault, Data Factory, and SQL.</p>
+                        <p><span class="case-k">Context</span> Intermittent Azure Data Factory failures on upstream CMTS JWT calls were creating production noise without an obvious app defect.</p>
+                        <p><span class="case-k">What I did</span> Reviewed Integration Runtime logs for a week, traced failures to one OpenShift region VIP, confirmed a missing NSG rule with connectivity tests, and opened the NSG ticket. Separately prepared NSG requests for 10+ data flows among OpenShift, Data Factory, and Azure services, fixed Key Vault access policies with development, and remediated RBAC on Blob, Key Vault, Data Factory, and SQL.</p>
                         <p><span class="case-k">Result</span> JWT/ADF failures stopped after the NSG rule; RBAC-related access incidents reduced to near zero.</p>
                     </div>
                     <div class="project-tags">
                         <span>Azure Data Factory</span><span>NSG</span><span>OpenShift</span><span>RBAC</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-id">WORK-006 · Release</span>
+                        <span class="project-metric">0 critical post-release</span>
+                    </div>
+                    <h3 class="project-title">DI&amp;A chatbot Production rollout</h3>
+                    <div class="case-body">
+                        <p><span class="case-k">Context</span> DI&amp;A needed the chatbot stack (Azure OpenAI, Redis, Elasticsearch, Azure SQL, Key Vault, Blob Storage, OpenShift) moved safely from DEV through UAT into Production.</p>
+                        <p><span class="case-k">What I did</span> Supported and led the Production rollout path — UAT and Production deployments, post-release issues, and restoring Elasticsearch after a licence expiry without a full reinstall.</p>
+                        <p><span class="case-k">Result</span> DEV → Production with no critical post-release incidents; Elasticsearch restored without ripping and replacing the cluster.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span>Azure OpenAI</span><span>OpenShift</span><span>Elasticsearch</span><span>Redis</span><span>Azure SQL</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-id">WORK-007 · TLS</span>
+                        <span class="project-metric">Cert lifecycle owner</span>
+                    </div>
+                    <h3 class="project-title">TLS certificate ownership on OpenShift / Istio</h3>
+                    <div class="case-body">
+                        <p><span class="case-k">Context</span> Microservice and gateway TLS was a recurring reliability risk — renewals, partner-issued certs, and hops outside the team's control.</p>
+                        <p><span class="case-k">What I did</span> Became the go-to for team TLS: request new and renewal certificates, install leaf / root / intermediate certs on OpenShift and Istio (including partner-issued), engage owning teams when a renewal sits on a network hop, and drive continuous improvement to standardize certificate management across DI&amp;A microservices.</p>
+                        <p><span class="case-k">Result</span> Clear ownership for issuance, renewal, and replacement — treated as part of reliability, not an afterthought, in regulated banking prod.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span>TLS</span><span>Istio</span><span>OpenShift</span><span>HashiCorp Vault</span>
                     </div>
                 </div>
 
@@ -817,7 +867,8 @@
 
                     <div class="contact-actions">
                         <a href="#" id="emailCta" class="btn-primary">Email me</a>
-                        <a href="https://github.com/desaiut" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub →</a>
+                        <a href="resume.html" class="btn-outline">View printable résumé</a>
+                        <a href="Utkarsh-Desai-Resume.pdf" class="btn-outline" download="Utkarsh-Desai-Resume.pdf">Download PDF ↓</a>
                     </div>
 
                     <div class="contact-channels">
@@ -939,6 +990,6 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
