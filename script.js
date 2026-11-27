@@ -220,8 +220,8 @@ if (cmdEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // ── COMMAND PALETTE ───────────────────────────────────────────────────────
 const CMD_ITEMS = [
     { label: 'about',       href: '#about',       hint: 'About me' },
+    { label: 'work',        href: '#projects',    hint: 'Selected work' },
     { label: 'experience',  href: '#experience',  hint: 'Work history' },
-    { label: 'projects',    href: '#projects',    hint: 'Automation projects' },
     { label: 'stack',       href: '#stack',       hint: 'Tools & credentials' },
     { label: 'contact',     href: '#contact',     hint: 'Get in touch' },
     { label: 'github',      href: 'https://github.com/desaiut', hint: 'Open GitHub' },
