@@ -3,9 +3,11 @@
 // ── EMAIL OBFUSCATION ──────────────────────────────────────────────────────
 (function () {
     const card    = document.getElementById('emailCard');
+    const cta     = document.getElementById('emailCta');
     const display = document.getElementById('emailDisplay');
     const addr    = ['utkarshdesai', 'hotmail.com'].join('@');
     if (card)    card.href = 'mailto:' + addr;
+    if (cta)     cta.href  = 'mailto:' + addr;
     if (display) display.textContent = addr;
 })();
 
@@ -221,7 +223,6 @@ const CMD_ITEMS = [
     { label: 'projects',    href: '#projects',    hint: 'Automation projects' },
     { label: 'stack',       href: '#stack',       hint: 'Tools & credentials' },
     { label: 'contact',     href: '#contact',     hint: 'Get in touch' },
-    { label: 'resume',      href: 'resume.pdf',   hint: 'Download PDF' },
     { label: 'github',      href: 'https://github.com/desaiut', hint: 'Open GitHub' },
     { label: 'linkedin',    href: 'https://www.linkedin.com/in/utkarshhdesai', hint: 'Open LinkedIn' }
 ];
