@@ -1,6 +1,6 @@
 'use strict';
 
-import { prefersReducedMotion, softNavigate } from './motion.js';
+import { prefersReducedMotion, softNavigate } from './motion.js?v=20261201btt';
 
 /** Scroll progress bar, stage labels, and scrolled-past-hero flag. */
 function initScrollProgress() {
@@ -152,7 +152,7 @@ function initBackToTop() {
     const btn = document.getElementById('backToTop');
     if (!btn) return;
 
-    const threshold = 400;
+    const threshold = 240;
 
     const update = () => {
         const show = window.scrollY > threshold;
