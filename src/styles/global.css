@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Tailwind theme bridge — layout/spacing utilities map to ops design tokens.
+   Brand colors and fonts stay on CSS variables used by the ported stylesheets.
+   Disable Tailwind's .container utility so it cannot fight the site .container. */
+@theme {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --color-bg: #0a0e12;
+  --color-bg-alt: #0d1218;
+  --color-surface: #111820;
+  --color-surface-hi: #161f2a;
+  --color-surface-card: #131b24;
+  --color-accent: #f46800;
+  --color-azure: #0078d4;
+  --color-green: #73bf69;
+  --color-amber: #ffb020;
+  --color-red: #e24d42;
+  --color-text: #e6edf3;
+  --color-muted: #8b9cb3;
+  --color-dim: #4a5d73;
+  --color-terminal: #33ff99;
+
+  --spacing-nav: 62px;
+  --max-width-site: 1160px;
+
+  --container-3xs: initial;
+  --container-2xs: initial;
+  --container-xs: initial;
+  --container-sm: initial;
+  --container-md: initial;
+  --container-lg: initial;
+  --container-xl: initial;
+  --container-2xl: initial;
+  --container-3xl: initial;
+  --container-4xl: initial;
+  --container-5xl: initial;
+  --container-6xl: initial;
+  --container-7xl: initial;
+}
+
+/* Keep site layout classes out of Tailwind's utility layer conflicts */
+@layer base {
+  .container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+}
+
+@import "./base.css";
+@import "./hero.css";
+@import "./sections.css";
+@import "./resume.css";

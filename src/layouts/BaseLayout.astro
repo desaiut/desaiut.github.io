@@ -1,0 +1,91 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CmdPalette from '../components/CmdPalette.astro';
+import ScrollChrome from '../components/ScrollChrome.astro';
+import BackToTop from '../components/BackToTop.astro';
+import SiteScripts from '../components/SiteScripts.astro';
+import { SITE_AUTHOR, SITE_DESCRIPTION, SITE_TITLE, OG_DESCRIPTION } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogDescription?: string;
+  canonicalPath?: string;
+  bodyClass?: string;
+  showStages?: boolean;
+  activeNav?: string;
+}
+
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  ogDescription = OG_DESCRIPTION,
+  canonicalPath = '/',
+  bodyClass = '',
+  showStages = false,
+  activeNav,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, Astro.site).href;
+const ogImage = new URL('/og-card.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="theme-color" content="#0a0e12" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_AUTHOR} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_CA" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      Progressive enhancement: .reveal / .exp-item start hidden for motion.
+      If client scripts don't boot, reveal all content after a short delay.
+    -->
+    <script is:inline>
+      window.__revealFallback = setTimeout(function () {
+        document.querySelectorAll('.reveal, .exp-item').forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }, 1200);
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <ScrollChrome showStages={showStages} />
+    <CmdPalette />
+    <Nav activeNav={activeNav} />
+    <slot />
+    <Footer />
+    <BackToTop />
+    <SiteScripts />
+  </body>
+</html>

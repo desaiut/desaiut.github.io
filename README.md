@@ -1,19 +1,33 @@
 # desaiut.github.io
 
-Static portfolio (HTML/CSS/JS modules). GitHub Pages hosts it at https://desaiut.github.io/.
+Ops/SRE portfolio — **Astro + TypeScript + Tailwind**, static output → GitHub Pages.
+
+Live: [utkarshdesai.dev](https://utkarshdesai.dev) (also [desaiut.github.io](https://desaiut.github.io)).
 
 ## Local preview
 
-ES modules need HTTP (browsers block `type="module"` over `file://`). From the repo root:
-
 ```bash
-python -m http.server 8000
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static files → dist/
+npm run preview  # serve dist/
 ```
-
-Then open http://127.0.0.1:8000/ — do not open `index.html` directly from disk if you need terminal / ⌘K / scroll reveals.
 
 ## Résumé
 
-- Printable page: [`/resume.html`](./resume.html) — **Print or save as PDF** uses the browser print dialog
-- Static download: [`Utkarsh-Desai-Resume.pdf`](./Utkarsh-Desai-Resume.pdf)
+- Printable page: `/resume.html` — browser **Print or save as PDF**
+- Static download: [`Utkarsh-Desai-Resume.pdf`](./public/Utkarsh-Desai-Resume.pdf)
 - Also linked from Contact and the ⌘K palette (`resume` / `resume pdf`)
+
+## Deploy
+
+GitHub Actions (`.github/workflows/deploy.yml`) builds on `main` and deploys `dist/` to GitHub Pages. `public/CNAME` and `public/.nojekyll` ship with the build.
+
+## Content
+
+Typed collections under `src/content/`:
+
+- `work/` — selected work cards
+- `experience/` — roles
+- `certifications/` — certs, recognition, education
+- `case-studies/` — long-form write-ups (e.g. Helm release-secret)

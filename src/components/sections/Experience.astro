@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import ExpCard from '../ExpCard.astro';
+
+const all = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const current = all.filter((e) => !e.data.earlier);
+const earlier = all.filter((e) => e.data.earlier);
+---
+
+<section id="experience" class="section">
+  <div class="container">
+    <p class="sec-eyebrow">// experience</p>
+    <h2 class="sec-heading">12 years in production</h2>
+
+    <div class="career-pipeline" aria-label="Career progression">
+      <div class="pipeline-stage" data-year="2013">
+        <div class="pipeline-dot"></div>
+        <div class="pipeline-year">2013</div>
+        <div class="pipeline-label">Command Centre</div>
+      </div>
+      <div class="pipeline-stage" data-year="2017">
+        <div class="pipeline-dot"></div>
+        <div class="pipeline-year">2017</div>
+        <div class="pipeline-label">Cheque Support</div>
+      </div>
+      <div class="pipeline-stage" data-year="2019">
+        <div class="pipeline-dot"></div>
+        <div class="pipeline-year">2019</div>
+        <div class="pipeline-label">Tech Lead</div>
+      </div>
+      <div class="pipeline-stage active" data-year="2023">
+        <div class="pipeline-dot"></div>
+        <div class="pipeline-year">2023</div>
+        <div class="pipeline-label">Prod → ARE</div>
+      </div>
+    </div>
+
+    <div class="exp-timeline">
+      {
+        current.map((entry) => (
+          <ExpCard
+            runbookId={entry.data.runbookId}
+            company={entry.data.company}
+            period={entry.data.period}
+            location={entry.data.location}
+            title={entry.data.title}
+            subtitle={entry.data.subtitle}
+            showHeadlineLink={!!entry.data.headline}
+            description={entry.data.description}
+            impactLabel={entry.data.impactLabel}
+            impactValue={entry.data.impactValue}
+            bullets={entry.data.bullets}
+            tech={entry.data.tech}
+          />
+        ))
+      }
+
+      <details class="earlier-roles">
+        <summary>Earlier roles · 2013–2023</summary>
+        <div class="earlier-roles-list">
+          {
+            earlier.map((entry) => (
+              <ExpCard
+                runbookId={entry.data.runbookId}
+                company={entry.data.company}
+                period={entry.data.period}
+                location={entry.data.location}
+                title={entry.data.title}
+                subtitle={entry.data.subtitle}
+                description={entry.data.description}
+                impactLabel={entry.data.impactLabel}
+                impactValue={entry.data.impactValue}
+                bullets={entry.data.bullets}
+                tech={entry.data.tech}
+              />
+            ))
+          }
+        </div>
+      </details>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,357 @@
+---
+import { getCollection } from 'astro:content';
+
+const certs = (await getCollection('certifications')).sort((a, b) => a.data.order - b.data.order);
+const certPanel = certs.filter((c) => c.data.panel === 'certs');
+const recognition = certs.filter((c) => c.data.panel === 'recognition');
+const education = certs.filter((c) => c.data.panel === 'education');
+
+function statusClass(status: string) {
+  if (status === 'in-progress') return 'ci-prog';
+  if (status === 'award') return 'ci-award';
+  return 'ci-earned';
+}
+---
+
+<section id="stack" class="section section-alt">
+  <div class="container">
+    <p class="sec-eyebrow">// stack</p>
+    <h2 class="sec-heading">Tools &amp; credentials</h2>
+
+    <div class="stack-layout">
+      <div class="stack-left">
+        <div class="stack-pillar reveal">
+          <div class="pillar-header">
+            <span class="pillar-icon"
+              ><svg viewBox="0 0 20 20" fill="none"
+                ><path
+                  d="M10 3v3M10 14v3M3 10h3M14 10h3"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                  stroke-linecap="round"></path><circle
+                  cx="10"
+                  cy="10"
+                  r="3"
+                  stroke="currentColor"
+                  stroke-width="1.3"></circle></svg
+              ></span
+            >
+            <h3 class="pillar-title">Reliability &amp; Observability</h3>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-tile" data-tip="Dashboards &amp; alerting · Loki, Prometheus, Thanos">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/grafana/F46800"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Grafana</span>
+            </div>
+            <div class="tech-tile" data-tip="Azure Monitor · KQL · App Insights">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img src="/assets/icons/microsoftazure.svg" alt="" width="22" height="22" loading="lazy" />
+              </div>
+              <span>Azure Monitor</span>
+            </div>
+            <div class="tech-tile" data-tip="Distributed tracing · Istio">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon"><span class="tt-fallback">JGR</span></div>
+              <span>Jaeger</span>
+            </div>
+            <div class="tech-tile" data-tip="Service mesh visibility">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon"><span class="tt-fallback">KIA</span></div>
+              <span>Kiali</span>
+            </div>
+            <div class="tech-tile" data-tip="Log analysis · production">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/elastic/005571"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Kibana</span>
+            </div>
+            <div class="tech-tile" data-tip="ITSM · incident &amp; change">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon"><span class="tt-fallback">SNW</span></div>
+              <span>ServiceNow</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-pillar reveal">
+          <div class="pillar-header">
+            <span class="pillar-icon"
+              ><svg viewBox="0 0 20 20" fill="none"
+                ><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.3"></path><path
+                  d="M8 8h4M8 12h2"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                  stroke-linecap="round"></path></svg
+              ></span
+            >
+            <h3 class="pillar-title">Delivery &amp; Automation</h3>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-tile" data-tip="YAML pipelines · Helm deploys">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img src="/assets/icons/azuredevops.svg" alt="" width="22" height="22" loading="lazy" />
+              </div>
+              <span>Azure DevOps</span>
+            </div>
+            <div class="tech-tile" data-tip="Helm charts · values files">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/helm/0F1689"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Helm</span>
+            </div>
+            <div class="tech-tile" data-tip="Playbooks · BAU automation">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/ansible/EE0000"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Ansible</span>
+            </div>
+            <div class="tech-tile" data-tip="Microservice PRs">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/github/181717"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>GitHub</span>
+            </div>
+            <div class="tech-tile" data-tip="Shell automation">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/gnubash/4EAA25"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Bash</span>
+            </div>
+            <div class="tech-tile" data-tip="Scripting · automation">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/python/3776AB"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-pillar reveal">
+          <div class="pillar-header">
+            <span class="pillar-icon"
+              ><svg viewBox="0 0 20 20" fill="none"
+                ><rect x="2" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"
+                ></rect><rect
+                  x="11"
+                  y="3"
+                  width="7"
+                  height="6"
+                  rx="1.5"
+                  stroke="currentColor"
+                  stroke-width="1.3"></rect><rect
+                  x="2"
+                  y="11"
+                  width="7"
+                  height="6"
+                  rx="1.5"
+                  stroke="currentColor"
+                  stroke-width="1.3"></rect><rect
+                  x="11"
+                  y="11"
+                  width="7"
+                  height="6"
+                  rx="1.5"
+                  stroke="currentColor"
+                  stroke-width="1.3"></rect></svg
+              ></span
+            >
+            <h3 class="pillar-title">Platform &amp; Security</h3>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-tile" data-tip="App Services, ADF, Key Vault, Blob, OpenAI, SQL">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img src="/assets/icons/microsoftazure.svg" alt="" width="22" height="22" loading="lazy" />
+              </div>
+              <span>Azure</span>
+            </div>
+            <div class="tech-tile" data-tip="~200 Helm/image microservices">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/redhatopenshift/EE0000"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>OpenShift</span>
+            </div>
+            <div class="tech-tile" data-tip="Service mesh · TLS on gateways">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/istio/466BB0"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>Istio</span>
+            </div>
+            <div class="tech-tile" data-tip="Enterprise Linux">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon">
+                <img
+                  src="https://cdn.simpleicons.org/redhat/EE0000"
+                  alt=""
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                />
+              </div>
+              <span>RHEL</span>
+            </div>
+            <div class="tech-tile" data-tip="TLS certs · GitHub CD secrets">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon"><span class="tt-fallback">HV</span></div>
+              <span>HashiCorp Vault</span>
+            </div>
+            <div class="tech-tile" data-tip="Privileged access mgmt">
+              <span class="tech-badge prod">prod</span>
+              <div class="tt-icon"><span class="tt-fallback">CA</span></div>
+              <span>CyberArk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-right">
+        <div class="cred-panel reveal">
+          <div class="cred-panel-header">
+            <svg viewBox="0 0 18 18" fill="none"
+              ><rect x="2" y="2" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.3"
+              ></rect><path
+                d="M6 9l2 2 4-4"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+            Certifications
+          </div>
+          <ul class="cred-list">
+            {
+              certPanel.map((c) => (
+                <li class:list={['cred-item', { 'in-progress': c.data.status === 'in-progress' }]}>
+                  <div class:list={['ci-dot', statusClass(c.data.status)]} />
+                  <div class="ci-body">
+                    <p class="ci-name">{c.data.name}</p>
+                    <p class="ci-meta">{c.data.meta}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="cred-panel reveal">
+          <div class="cred-panel-header">
+            <svg viewBox="0 0 18 18" fill="none"
+              ><path
+                d="M9 2l1.8 3.6 4 .58-2.9 2.82.68 3.98L9 11l-3.58 1.98.68-3.98L3.2 6.18l4-.58L9 2z"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linejoin="round"></path></svg
+            >
+            Recognition
+          </div>
+          <ul class="cred-list">
+            {
+              recognition.map((c) => (
+                <li class="cred-item">
+                  <div class:list={['ci-dot', statusClass(c.data.status)]} />
+                  <div class="ci-body">
+                    <p class="ci-name">{c.data.name}</p>
+                    <p class="ci-meta">{c.data.meta}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="cred-panel reveal">
+          <div class="cred-panel-header">
+            <svg viewBox="0 0 18 18" fill="none"
+              ><path
+                d="M4 14V6l5-3 5 3v8M7 14v-4h6v4"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linejoin="round"></path></svg
+            >
+            Education
+          </div>
+          <ul class="cred-list">
+            {
+              education.map((c) => (
+                <li class="cred-item">
+                  <div class:list={['ci-dot', statusClass(c.data.status)]} />
+                  <div class="ci-body">
+                    <p class="ci-name">{c.data.name}</p>
+                    <p class="ci-meta">{c.data.meta}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

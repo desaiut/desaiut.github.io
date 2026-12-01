@@ -1,0 +1,71 @@
+---
+import { NAV_SECTIONS } from '../consts';
+
+interface Props {
+  activeNav?: string;
+}
+const { activeNav } = Astro.props;
+
+const isHome =
+  Astro.url.pathname === '/' ||
+  Astro.url.pathname === '/index.html' ||
+  Astro.url.pathname.endsWith('/index.html');
+
+function sectionHref(id: string) {
+  return isHome ? `#${id}` : `/#${id}`;
+}
+
+const homeHref = isHome ? '#home' : '/#home';
+---
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href={homeHref} class="nav-brand">
+      <span class="brand-mark">ud@</span>
+      <span class="brand-name">Utkarsh Desai</span>
+    </a>
+    <ul class="nav-links">
+      {
+        NAV_SECTIONS.map((s) => (
+          <li>
+            <a
+              href={sectionHref(s.id)}
+              class:list={['nl', { active: activeNav === s.id }]}
+            >
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="/resume.html" class="nl">résumé</a></li>
+    </ul>
+    <div class="nav-aux">
+      <span class="nav-status"><span class="nav-status-dot"></span> operational</span>
+      <a
+        href="https://en.wikipedia.org/wiki/Swatch_Internet_Time"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-swatch"
+        id="swatchTime"
+        title="Swatch Internet Time"
+      >
+        @<span class="sw-val">000.00</span>
+      </a>
+      <button class="nav-kbd" id="cmdTrigger" title="Command palette (Ctrl+K)">⌘K</button>
+      <a href={sectionHref('contact')} class="nav-cta">hire me</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    {
+      NAV_SECTIONS.map((s) => (
+        <a href={sectionHref(s.id)} class="ml">
+          {s.label}
+        </a>
+      ))
+    }
+    <a href="/resume.html" class="ml">résumé</a>
+  </div>
+</nav>

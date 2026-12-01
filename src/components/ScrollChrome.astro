@@ -1,0 +1,28 @@
+---
+interface Props {
+  showStages?: boolean;
+}
+const { showStages = false } = Astro.props;
+---
+
+<div class="scroll-progress" aria-hidden="true">
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
+</div>
+{
+  showStages && (
+    <div class="scroll-stages" aria-hidden="true">
+      <span class="stage-label" data-stage="init">
+        Init
+      </span>
+      <span class="stage-label" data-stage="build">
+        Build
+      </span>
+      <span class="stage-label" data-stage="deploy">
+        Deploy
+      </span>
+      <span class="stage-label" data-stage="live">
+        Live
+      </span>
+    </div>
+  )
+}

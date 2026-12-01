@@ -1,0 +1,70 @@
+---
+interface Props {
+  runbookId: string;
+  company: string;
+  period: string;
+  location: string;
+  title: string;
+  subtitle?: string;
+  showHeadlineLink?: boolean;
+  description?: string;
+  impactLabel?: string;
+  impactValue?: string;
+  bullets: string[];
+  tech: string[];
+}
+
+const {
+  runbookId,
+  company,
+  period,
+  location,
+  title,
+  subtitle,
+  showHeadlineLink = false,
+  description,
+  impactLabel,
+  impactValue,
+  bullets,
+  tech,
+} = Astro.props;
+---
+
+<div class="exp-item reveal">
+  <div class="exp-stripe"></div>
+  <div class="exp-card">
+    <div class="exp-runbook-id">{runbookId}</div>
+    <div class="exp-top">
+      <div class="exp-meta">
+        <span class="exp-co">{company}</span>
+        <span class="exp-period">{period}</span>
+        <span class="exp-loc">{location}</span>
+      </div>
+      {
+        impactLabel && impactValue && (
+          <div class="exp-impact">
+            <span class="impact-label">{impactLabel}</span>
+            <span class="impact-val">{impactValue}</span>
+          </div>
+        )
+      }
+    </div>
+    <h3 class="exp-title">{title}</h3>
+    {subtitle && <p class="exp-sub">{subtitle}</p>}
+    {
+      showHeadlineLink && (
+        <p class="exp-headline">
+          Headline: ~200 microservices · GHEC adoption for Online Brokerage K8s · 7–10 hrs/week toil
+          cut · see <a href="#projects">Selected work</a>
+        </p>
+      )
+    }
+    {description && <p class="exp-desc">{description}</p>}
+    <ul class="exp-bullets">
+      {bullets.map((b) => <li>{b}</li>)}
+    </ul>
+    <div class="tech-chips">
+      {tech.map((t) => <span>{t}</span>)}
+    </div>
+  </div>
+</div>
