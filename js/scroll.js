@@ -147,6 +147,32 @@ function initPipeline() {
     expItems.forEach(el => pipelineObs.observe(el));
 }
 
+/** Fixed bottom-right back-to-top control; visible after scroll. */
+function initBackToTop() {
+    const btn = document.getElementById('backToTop');
+    if (!btn) return;
+
+    const threshold = 400;
+
+    const update = () => {
+        const show = window.scrollY > threshold;
+        btn.classList.toggle('is-visible', show);
+        btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+        if (show) btn.removeAttribute('tabindex');
+        else btn.setAttribute('tabindex', '-1');
+    };
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+
+    btn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+        });
+    });
+}
+
 export function initScroll() {
     initScrollProgress();
     initNavbar();
@@ -154,4 +180,5 @@ export function initScroll() {
     initSmoothScroll();
     initReveal();
     initPipeline();
+    initBackToTop();
 }
