@@ -182,7 +182,8 @@
     .mobile-menu,
     .cmd-palette-overlay,
     .footer,
-    .resume-actions {
+    .resume-actions,
+    .back-to-top {
         display: none !important;
     }
 
