@@ -1,11 +1,11 @@
 'use strict';
 
-import { initEmail } from './email.js';
-import { initSwatch } from './swatch.js';
-import { initScroll } from './scroll.js';
-import { initTerminal } from './terminal.js';
-import { initPalette } from './palette.js';
-import { initCounters, initParallax, initViewTransitions } from './motion.js';
+import { initEmail } from './email.js?v=20261201btt';
+import { initSwatch } from './swatch.js?v=20261201btt';
+import { initScroll } from './scroll.js?v=20261201btt';
+import { initTerminal } from './terminal.js?v=20261201btt';
+import { initPalette } from './palette.js?v=20261201btt';
+import { initCounters, initParallax, initViewTransitions } from './motion.js?v=20261201btt';
 
 initEmail();
 initSwatch();
