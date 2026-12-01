@@ -1,0 +1,94 @@
+name: PR Validate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-validate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: HTML, links & assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate HTML
+        run: npx --yes html-validate@9 "*.html" "work/*.html"
+
+      - name: Check relative links (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          # Fail on broken local/relative paths; skip remote URLs in this step.
+          args: >-
+            --config lychee.toml
+            --offline
+            --verbose
+            --no-progress
+            --root-dir .
+            '*.html'
+            'work/*.html'
+          fail: true
+          jobSummary: true
+
+      - name: Soft-check external links
+        # Informative only — flaky CDNs/social/fonts must not fail the PR.
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --config lychee.toml
+            --verbose
+            --no-progress
+            --root-dir .
+            --exclude 'file://'
+            --max-concurrency 4
+            '*.html'
+            'work/*.html'
+          fail: false
+          jobSummary: true
+
+      - name: Verify key assets exist
+        run: |
+          set -euo pipefail
+          missing=0
+          check() {
+            if [[ ! -e "$1" ]]; then
+              echo "::error file=$1::Missing required asset: $1"
+              missing=1
+            else
+              echo "OK  $1"
+            fi
+          }
+
+          check "index.html"
+          check "resume.html"
+          check "work/helm-release-secret.html"
+          check "Utkarsh-Desai-Resume.pdf"
+          check "og-card.png"
+          check "assets/favicon.svg"
+          check "css/base.css"
+          check "css/hero.css"
+          check "css/sections.css"
+          check "css/resume.css"
+          check "js/main.js"
+          check "assets/icons/microsoftazure.svg"
+          check "assets/icons/azuredevops.svg"
+
+          if [[ "$missing" -ne 0 ]]; then
+            echo "One or more key assets are missing."
+            exit 1
+          fi
+          echo "All key assets present."

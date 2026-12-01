@@ -1,0 +1,26 @@
+# Lychee config for static HTML portfolio CI.
+# Relative/local links are enforced via --offline in the hard-fail step.
+# External URLs are checked in a soft (non-blocking) step.
+
+verbose = "warn"
+no_progress = true
+timeout = 20
+max_concurrency = 4
+accept = ["200", "206", "429"]
+
+# Cache-busted assets like css/base.css?v=… resolve to local files offline.
+include_verbatim = false
+
+# Do not treat missing fragment IDs as errors (anchors are validated loosely).
+include_fragments = "none"
+
+extensions = ["html"]
+
+# Soft step: skip mailto and other schemes that are not useful HTTP checks.
+# LinkedIn commonly returns HTTP 999 to automated checkers.
+exclude = [
+  "^mailto:",
+  "^tel:",
+  "^javascript:",
+  "^https?://(www\\.)?linkedin\\.com",
+]
