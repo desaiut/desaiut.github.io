@@ -68,9 +68,9 @@
     box-shadow: 0 8px 32px rgba(0,0,0,0.45);
     min-width: 130px;
 }
-.fc1 { right: 5%; top: 20%; }
-.fc2 { right: 2%; bottom: 30%; }
-.fc3 { right: 12%; bottom: 16%; }
+.fc1 { right: 1.5%; top: 26%; }
+.fc2 { right: 2%; bottom: 34%; }
+.fc3 { right: 3%; bottom: 22%; }
 .fc-header {
     display: flex; align-items: center; justify-content: space-between; gap: .5rem;
 }
