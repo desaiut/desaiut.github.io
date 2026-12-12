@@ -770,5 +770,4 @@
     .tech-grid { grid-template-columns: repeat(2, 1fr); }
     .stack-right { grid-template-columns: 1fr; }
     .scroll-stages { display: none; }
-    .status-strip { font-size: .62rem; }
 }

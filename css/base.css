@@ -201,15 +201,6 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
 .nl:hover::after, .nl.active::after { width: 100%; }
 
 .nav-aux { display: flex; align-items: center; gap: 1rem; }
-.nav-status {
-    font-family: var(--font-mono);
-    font-size: .68rem; color: var(--text-dim);
-    display: flex; align-items: center; gap: .4rem;
-}
-.nav-status-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--green);
-}
 .nav-swatch {
     font-family: var(--font-mono);
     font-size: .68rem; color: var(--text-dim);

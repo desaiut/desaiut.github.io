@@ -29,10 +29,8 @@ function formatUptime() {
 }
 
 function updateUptime() {
-    const { short, long } = formatUptime();
-    const hero = document.getElementById('heroUptime');
+    const { long } = formatUptime();
     const foot = document.getElementById('footerUptime');
-    if (hero) hero.textContent = short;
     if (foot) foot.textContent = 'uptime --since=2013-01-01: ' + long;
 }
 
