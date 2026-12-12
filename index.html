@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ud@ · Utkarsh Desai — SRE</title>
+    <title>ud@ · Utkarsh Desai — Cloud Engineering</title>
     <meta name="theme-color" content="#0a0e12">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="description" content="Utkarsh Desai — SRE focused on Azure and OpenShift. 12+ years in Canadian banking technology at CIBC.">
+    <meta name="description" content="Utkarsh Desai — Cloud Engineering and reliability on Azure and OpenShift. 12+ years in Canadian banking technology.">
     <meta name="author" content="Utkarsh Desai">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="ud@ · Utkarsh Desai — SRE">
-    <meta property="og:description" content="12+ years in Canadian banking tech — Azure, OpenShift, Azure DevOps, and SRE for ~200 microservices. Based in Toronto, ON.">
+    <meta property="og:title" content="ud@ · Utkarsh Desai — Cloud Engineering">
+    <meta property="og:description" content="Cloud Engineering for reliability — boring, repeatable ops on Azure and OpenShift. Based in Toronto, ON.">
     <meta property="og:url" content="https://desaiut.github.io/">
     <meta property="og:image" content="https://desaiut.github.io/og-card.png">
     <meta property="og:image:type" content="image/png">
@@ -21,17 +21,17 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_CA">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ud@ · Utkarsh Desai — SRE">
-    <meta name="twitter:description" content="12+ years in Canadian banking tech — Azure, OpenShift, Azure DevOps, and SRE for ~200 microservices. Based in Toronto, ON.">
+    <meta name="twitter:title" content="ud@ · Utkarsh Desai — Cloud Engineering">
+    <meta name="twitter:description" content="Cloud Engineering for reliability — boring, repeatable ops on Azure and OpenShift. Based in Toronto, ON.">
     <meta name="twitter:image" content="https://desaiut.github.io/og-card.png">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="shortcut icon" href="assets/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=20261212dgi25">
-    <link rel="stylesheet" href="css/hero.css?v=20261212dgi25">
-    <link rel="stylesheet" href="css/sections.css?v=20261212dgi25">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css?v=20261212minimal">
+    <link rel="stylesheet" href="css/hero.css?v=20261212minimal">
+    <link rel="stylesheet" href="css/sections.css?v=20261212minimal">
     <!--
       Progressive enhancement: .reveal / .exp-item start hidden for motion.
       ES modules cannot load over file:// (CORS). If modules don't boot,
@@ -39,6 +39,18 @@
       js/scroll.js clears this timer when initReveal runs.
     -->
     <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('ud-theme');
+                var theme = (stored === 'light' || stored === 'dark')
+                    ? stored
+                    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
         window.__revealFallback = setTimeout(function () {
             document.querySelectorAll('.reveal, .exp-item').forEach(function (el) {
                 el.classList.add('visible');
@@ -48,12 +60,7 @@
 </head>
 <body data-root="">
 
-    <!-- Scroll progress -->
-    <div class="scroll-progress" aria-hidden="true">
-        <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-
-    <!-- Command palette -->
+    <!-- Command palette (Ctrl/Cmd+K) -->
     <div class="cmd-palette-overlay" id="cmdOverlay" role="dialog" aria-label="Command palette" aria-hidden="true">
         <div class="cmd-palette">
             <div class="cmd-palette-input-wrap">
@@ -65,100 +72,64 @@
         </div>
     </div>
 
-    <!-- NAV -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-inner">
-            <a href="#home" class="nav-brand">
-                <span class="brand-mark">ud@</span>
-                <span class="brand-name">Utkarsh Desai</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#about"      class="nl">about</a></li>
-                <li><a href="#projects"   class="nl">work</a></li>
-                <li><a href="#experience" class="nl">experience</a></li>
-                <li><a href="#contact"    class="nl">contact</a></li>
-                <li><a href="resume.html" class="nl">résumé</a></li>
-            </ul>
-            <div class="nav-aux">
-                <a href="https://en.wikipedia.org/wiki/Swatch_Internet_Time" target="_blank" rel="noopener noreferrer" class="nav-swatch" id="swatchTime" title="Swatch Internet Time">@<span class="sw-val">000.00</span></a>
-                <button class="nav-kbd" id="cmdTrigger" title="Command palette (Ctrl+K)">⌘K</button>
-                <a href="#contact" class="nav-cta">hire me</a>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
+    <!-- SLIM TOP BAR -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a href="#home" class="topbar-brand">ud@</a>
+            <nav class="topbar-nav" aria-label="Primary">
+                <a href="#about" class="nl">about</a>
+                <a href="#projects" class="nl">work</a>
+                <a href="#experience" class="nl">experience</a>
+                <a href="#contact" class="nl">contact</a>
+                <a href="resume.html">résumé</a>
+            </nav>
+            <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="true">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M21 14.3A8.5 8.5 0 019.7 3 7 7 0 1021 14.3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+            </button>
         </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <a href="#about"      class="ml">about</a>
-            <a href="#projects"   class="ml">work</a>
-            <a href="#experience" class="ml">experience</a>
-            <a href="#contact"    class="ml">contact</a>
-            <a href="resume.html" class="ml">résumé</a>
-        </div>
-    </nav>
+    </header>
 
     <!-- HERO -->
     <section id="home" class="hero">
-        <div class="hero-bg" aria-hidden="true">
-            <div class="bg-grid"></div>
-            <div class="bg-gradient-radial"></div>
-        </div>
-
-        <div class="hero-inner">
-            <h1 class="hero-name">
-                Utkarsh<br>
-                <span class="name-accent">Desai</span>
-            </h1>
-
-            <div class="hero-terminal" aria-label="Terminal demo">
-                <div class="terminal-bar">
-                    <span class="terminal-dot red"></span>
-                    <span class="terminal-dot yellow"></span>
-                    <span class="terminal-dot green"></span>
-                    <span class="terminal-title">ud@prod — bash</span>
+        <div class="hero-frame">
+            <div class="hero-column">
+                <img
+                    class="hero-photo"
+                    src="assets/profile.jpg?v=20261212minimal"
+                    width="480"
+                    height="480"
+                    alt="Portrait of Utkarsh Desai"
+                    decoding="async"
+                >
+                <h1 class="hero-name">Utkarsh Desai</h1>
+                <p class="hero-role">Cloud Engineering / reliability</p>
+                <div class="hero-copy">
+                    <p>I practice Cloud Engineering for reliability — boring, repeatable ops on Azure and OpenShift.</p>
+                    <p>Twelve years in Canadian banking tech — tech lead for the branch support operations team, with day-to-day work across Azure, OpenShift, and Grafana.</p>
                 </div>
-                <div class="terminal-body" id="terminalBody">
-                    <div class="terminal-line">
-                        <span class="terminal-prompt">ud@prod:~$ </span><span class="terminal-cmd" id="terminalCmd"></span><span class="terminal-cursor"></span>
-                    </div>
-                    <div class="terminal-line terminal-out" id="terminalOut"></div>
-                </div>
-            </div>
-
-            <p class="hero-philosophy">"If it runs more than twice, it should run itself."</p>
-
-            <div class="hero-roles">
-                <span class="role-tag">SRE</span>
-                <span class="role-tag">Azure &amp; OpenShift</span>
-            </div>
-
-            <p class="hero-statement">
-                <span class="hero-hook">I turn brittle delivery into boring, repeatable operations on Azure and OpenShift.</span>
-                <span class="hero-arc">Twelve years in Canadian banking tech — happiest when the pager stays quiet.</span>
-            </p>
-
-            <div class="hero-metrics">
-                <div class="hm">
-                    <span class="hm-num" data-count="12" data-suffix="+">0</span>
-                    <span class="hm-label">Years in production</span>
-                </div>
-                <div class="hm">
-                    <span class="hm-num" data-count="200" data-suffix="+">0</span>
-                    <span class="hm-label">Microservices supported</span>
-                </div>
-                <div class="hm">
-                    <span class="hm-num" data-count="6" data-suffix="×">0</span>
-                    <span class="hm-label">Purpose Award</span>
-                </div>
-            </div>
-
-            <div class="hero-cta">
-                <a href="#projects" class="btn-primary">
-                    <svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    selected work
-                </a>
-                <a href="#experience" class="btn-outline">experience</a>
-                <a href="#contact" class="btn-outline">get in touch</a>
+                <ul class="hero-social" aria-label="Contact">
+                    <li>
+                        <a href="https://github.com/desaiut" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2C5.58 2 2 5.58 2 10c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 012-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0018 10c0-4.42-3.58-8-8-8z" stroke="currentColor" stroke-width="1.3"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/utkarshhdesai" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 9v5M6.5 6.5v.5M10 14v-2.5a2 2 0 014 0V14M10 9v5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="emailHero" aria-label="Email hello at utkarshdesai.dev">
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="5" width="16" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 7.5l8 5.5 8-5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
@@ -702,6 +673,6 @@
         <span>top</span>
     </button>
 
-    <script type="module" src="js/main.js?v=20261212dgi25"></script>
+    <script type="module" src="js/main.js?v=20261212minimal"></script>
 </body>
 </html>

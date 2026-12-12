@@ -2,42 +2,48 @@
 
 import { prefersReducedMotion, softNavigate } from './motion.js?v=20261212dgi22';
 
-/** Scroll progress bar, stage labels, and scrolled-past-hero flag. */
+/** Optional scroll progress bar + scrolled-past-hero flag. */
 function initScrollProgress() {
     const scrollBar = document.getElementById('scrollProgress');
     const heroSection = document.getElementById('home');
 
     window.addEventListener('scroll', () => {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
-        if (scrollBar) scrollBar.style.width = pct + '%';
+        if (scrollBar) {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docH > 0 ? (window.scrollY / docH) * 100 : 0;
+            scrollBar.style.width = pct + '%';
+        }
 
         document.body.classList.toggle('scrolled-past-hero',
             heroSection && window.scrollY > heroSection.offsetHeight * 0.5);
     }, { passive: true });
 }
 
-/** Navbar scrolled state + active section link. */
+/** Top bar / navbar scrolled state + active section link. */
 function initNavbar() {
+    const topbar = document.getElementById('topbar');
     const navbar = document.getElementById('navbar');
+    const bar = topbar || navbar;
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nl');
-    if (!navbar) return;
+    if (!bar) return;
 
     window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 10);
+        bar.classList.toggle('scrolled', window.scrollY > 10);
 
         let current = '';
         sections.forEach(s => {
             if (window.scrollY >= s.offsetTop - 140) current = s.id;
         });
         navLinks.forEach(l => {
-            l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+            const href = l.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            l.classList.toggle('active', href === '#' + current);
         });
     }, { passive: true });
 }
 
-/** Mobile hamburger menu. */
+/** Mobile hamburger menu (resume / case pages). */
 function initMobileMenu() {
     const toggle = document.getElementById('navToggle');
     const mMenu = document.getElementById('mobileMenu');
@@ -77,8 +83,8 @@ function showReveal(el) {
 function cancelRevealFallback() {
     if (window.__revealFallback != null) {
         clearTimeout(window.__revealFallback);
-        window.__revealFallback = null;
     }
+    window.__revealFallback = null;
 }
 
 /** Show section content immediately (no scroll-reveal motion). */
