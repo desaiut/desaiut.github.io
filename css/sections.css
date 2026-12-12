@@ -752,7 +752,6 @@
 @media (max-width: 860px) {
     .about-layout   { grid-template-columns: 1fr; gap: 2.5rem; }
     .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-    .hero-bg .float-card { display: none; }
     /* Topo nodes crowd the name on tablets/phones — keep the hero clear */
     .topology { display: none; }
     .career-pipeline { justify-content: flex-start; }
