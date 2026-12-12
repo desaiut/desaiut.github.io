@@ -81,9 +81,8 @@
     width: 8px; height: 1em;
     background: var(--terminal-fg);
     vertical-align: text-bottom;
-    animation: blink 1s step-end infinite;
+    opacity: 1;
 }
-@keyframes blink { 50% { opacity: 0; } }
 
 .hero-philosophy {
     font-family: var(--font-mono);
