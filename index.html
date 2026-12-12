@@ -29,9 +29,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=20261212dgi22">
-    <link rel="stylesheet" href="css/hero.css?v=20261212dgi22">
-    <link rel="stylesheet" href="css/sections.css?v=20261212dgi22">
+    <link rel="stylesheet" href="css/base.css?v=20261212dgi23">
+    <link rel="stylesheet" href="css/hero.css?v=20261212dgi23">
+    <link rel="stylesheet" href="css/sections.css?v=20261212dgi23">
     <!--
       Progressive enhancement: .reveal / .exp-item start hidden for motion.
       ES modules cannot load over file:// (CORS). If modules don't boot,
@@ -51,12 +51,6 @@
     <!-- Scroll progress -->
     <div class="scroll-progress" aria-hidden="true">
         <div class="scroll-progress-bar" id="scrollProgress"></div>
-    </div>
-    <div class="scroll-stages" aria-hidden="true">
-        <span class="stage-label" data-stage="init">Init</span>
-        <span class="stage-label" data-stage="build">Build</span>
-        <span class="stage-label" data-stage="deploy">Deploy</span>
-        <span class="stage-label" data-stage="live">Live</span>
     </div>
 
     <!-- Command palette -->
@@ -82,7 +76,6 @@
                 <li><a href="#about"      class="nl">about</a></li>
                 <li><a href="#projects"   class="nl">work</a></li>
                 <li><a href="#experience" class="nl">experience</a></li>
-                <li><a href="#stack"      class="nl">stack</a></li>
                 <li><a href="#contact"    class="nl">contact</a></li>
                 <li><a href="resume.html" class="nl">résumé</a></li>
             </ul>
@@ -99,7 +92,6 @@
             <a href="#about"      class="ml">about</a>
             <a href="#projects"   class="ml">work</a>
             <a href="#experience" class="ml">experience</a>
-            <a href="#stack"      class="ml">stack</a>
             <a href="#contact"    class="ml">contact</a>
             <a href="resume.html" class="ml">résumé</a>
         </div>
@@ -391,28 +383,6 @@
             <p class="sec-eyebrow">// experience</p>
             <h2 class="sec-heading">12 years in production</h2>
 
-            <div class="career-pipeline" aria-label="Career progression">
-                <div class="pipeline-stage" data-year="2013">
-                    <div class="pipeline-dot"></div>
-                    <div class="pipeline-year">2013</div>
-                    <div class="pipeline-label">Command Centre</div>
-                </div>
-                <div class="pipeline-stage" data-year="2017">
-                    <div class="pipeline-dot"></div>
-                    <div class="pipeline-year">2017</div>
-                    <div class="pipeline-label">Cheque Support</div>
-                </div>
-                <div class="pipeline-stage" data-year="2019">
-                    <div class="pipeline-dot"></div>
-                    <div class="pipeline-year">2019</div>
-                    <div class="pipeline-label">Tech Lead</div>
-                </div>
-                <div class="pipeline-stage active" data-year="2023">
-                    <div class="pipeline-dot"></div>
-                    <div class="pipeline-year">2023</div>
-                    <div class="pipeline-label">Prod → ARE</div>
-                </div>
-            </div>
 
             <div class="exp-timeline">
 
@@ -547,132 +517,10 @@
     <!-- STACK -->
     <section id="stack" class="section section-alt">
         <div class="container">
-            <p class="sec-eyebrow">// stack</p>
-            <h2 class="sec-heading">Tools &amp; credentials</h2>
+            <p class="sec-eyebrow">// credentials</p>
+            <h2 class="sec-heading">Credentials</h2>
 
-            <div class="stack-layout">
-
-                <div class="stack-left">
-
-                    <div class="stack-pillar reveal">
-                        <div class="pillar-header">
-                            <span class="pillar-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v3M10 14v3M3 10h3M14 10h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.3"/></svg></span>
-                            <h3 class="pillar-title">Reliability &amp; Observability</h3>
-                        </div>
-                        <div class="tech-grid">
-                            <div class="tech-tile" data-tip="Dashboards &amp; alerting · Loki, Prometheus, Thanos">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/grafana/F46800" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Grafana</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Azure Monitor · KQL · App Insights">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="assets/icons/microsoftazure.svg" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Azure Monitor</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Distributed tracing · Istio">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><span class="tt-fallback">JGR</span></div>
-                                <span>Jaeger</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Service mesh visibility">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><span class="tt-fallback">KIA</span></div>
-                                <span>Kiali</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Log analysis · production">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/elastic/005571" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Kibana</span>
-                            </div>
-                            <div class="tech-tile" data-tip="ITSM · incident &amp; change">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><span class="tt-fallback">SNW</span></div>
-                                <span>ServiceNow</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stack-pillar reveal">
-                        <div class="pillar-header">
-                            <span class="pillar-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4z" stroke="currentColor" stroke-width="1.3"/><path d="M8 8h4M8 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
-                            <h3 class="pillar-title">Delivery &amp; Automation</h3>
-                        </div>
-                        <div class="tech-grid">
-                            <div class="tech-tile" data-tip="YAML pipelines · Helm deploys">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="assets/icons/azuredevops.svg" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Azure DevOps</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Helm charts · values files">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/helm/0F1689" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Helm</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Playbooks · BAU automation">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/ansible/EE0000" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Ansible</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Microservice PRs">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/github/181717" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>GitHub</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Shell automation">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/gnubash/4EAA25" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Bash</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Scripting · automation">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/python/3776AB" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Python</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stack-pillar reveal">
-                        <div class="pillar-header">
-                            <span class="pillar-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg></span>
-                            <h3 class="pillar-title">Platform &amp; Security</h3>
-                        </div>
-                        <div class="tech-grid">
-                            <div class="tech-tile" data-tip="App Services, ADF, Key Vault, Blob, OpenAI, SQL">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="assets/icons/microsoftazure.svg" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Azure</span>
-                            </div>
-                            <div class="tech-tile" data-tip="~200 Helm/image microservices">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/redhatopenshift/EE0000" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>OpenShift</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Service mesh · TLS on gateways">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/istio/466BB0" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>Istio</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Enterprise Linux">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><img src="https://cdn.simpleicons.org/redhat/EE0000" alt="" width="22" height="22" loading="lazy"></div>
-                                <span>RHEL</span>
-                            </div>
-                            <div class="tech-tile" data-tip="TLS certs · GitHub CD secrets">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><span class="tt-fallback">HV</span></div>
-                                <span>HashiCorp Vault</span>
-                            </div>
-                            <div class="tech-tile" data-tip="Privileged access mgmt">
-                                <span class="tech-badge prod">prod</span>
-                                <div class="tt-icon"><span class="tt-fallback">CA</span></div>
-                                <span>CyberArk</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
+            <div class="stack-layout stack-layout-creds">
                 <div class="stack-right">
                     <div class="cred-panel reveal">
                         <div class="cred-panel-header">
@@ -830,71 +678,6 @@
                         </a>
                     </div>
                 </div>
-                <div class="contact-right">
-                    <div class="looking-card">
-                        <div class="lc-header">What I'm looking for</div>
-                        <div class="lc-body">
-                            <div class="lc-row">
-                                <span class="lc-key">role</span>
-                                <span class="lc-val">SRE · DevOps-aligned · Azure / OpenShift</span>
-                            </div>
-                            <div class="lc-row">
-                                <span class="lc-key">domain</span>
-                                <span class="lc-val">Financial services · Regulated environments · Azure / OpenShift</span>
-                            </div>
-                            <div class="lc-row">
-                                <span class="lc-key">location</span>
-                                <span class="lc-val">Hybrid Toronto preferred · Open to remote (Canada)</span>
-                            </div>
-                            <div class="lc-row">
-                                <span class="lc-key">availability</span>
-                                <span class="lc-val">Open to opportunities · Consulting engagements welcome</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="expertise-card">
-                        <div class="ec-header">Core expertise</div>
-                        <div class="expertise-items">
-                            <div class="ei">
-                                <div class="ei-icon">
-                                    <svg viewBox="0 0 20 20" fill="none"><path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" stroke="currentColor" stroke-width="1.3"/><path d="M7 9h6M7 13h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                                </div>
-                                <div>
-                                    <p class="ei-title">SRE &amp; Incident Response</p>
-                                    <p class="ei-desc">First point of escalation, after-hours on-call, change management, and root-cause follow-through. SLIs/SLOs, error budgets, and chaos engineering — building, not claiming mastery yet</p>
-                                </div>
-                            </div>
-                            <div class="ei">
-                                <div class="ei-icon">
-                                    <svg viewBox="0 0 20 20" fill="none"><path d="M4 6h12M4 10h8M4 14h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-                                </div>
-                                <div>
-                                    <p class="ei-title">Automation &amp; Toil Reduction</p>
-                                    <p class="ei-desc">Azure DevOps YAML, Ansible, Bash, and PowerShell — cutting hours of BAU work down to minutes</p>
-                                </div>
-                            </div>
-                            <div class="ei">
-                                <div class="ei-icon">
-                                    <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="3" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="11" width="7" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
-                                </div>
-                                <div>
-                                    <p class="ei-title">Azure &amp; OpenShift</p>
-                                    <p class="ei-desc">Helm/image microservices, Istio TLS, Azure DevOps pipelines, NSG/RBAC, and certificate lifecycle ownership</p>
-                                </div>
-                            </div>
-                            <div class="ei">
-                                <div class="ei-icon">
-                                    <svg viewBox="0 0 20 20" fill="none"><path d="M2 10c0-4.42 3.58-8 8-8s8 3.58 8 8-3.58 8-8 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M2 10h8l3-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                </div>
-                                <div>
-                                    <p class="ei-title">Observability</p>
-                                    <p class="ei-desc">Grafana (Loki, Prometheus, Thanos), Azure Monitor/KQL, Kiali, Jaeger, Kibana</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -921,6 +704,6 @@
         <span>top</span>
     </button>
 
-    <script type="module" src="js/main.js?v=20261212dgi22"></script>
+    <script type="module" src="js/main.js?v=20261212dgi23"></script>
 </body>
 </html>
