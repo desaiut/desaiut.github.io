@@ -61,26 +61,6 @@ body {
     background: var(--accent);
     transition: width .08s linear;
 }
-.scroll-stages {
-    position: fixed; top: var(--progress-h); left: 0; right: 0; z-index: 299;
-    display: flex; justify-content: space-between;
-    max-width: var(--max-w); margin: 0 auto;
-    padding: 0 2rem;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .3s;
-}
-body.scrolled-past-hero .scroll-stages { opacity: 1; }
-.stage-label {
-    font-family: var(--font-mono);
-    font-size: .55rem; font-weight: 500;
-    color: var(--text-dim);
-    letter-spacing: .08em; text-transform: uppercase;
-    transform: translateY(-100%);
-    transition: color .2s;
-}
-.stage-label.active { color: var(--accent); }
-
 /* ─── COMMAND PALETTE ─── */
 .cmd-palette-overlay {
     position: fixed; inset: 0; z-index: 500;
