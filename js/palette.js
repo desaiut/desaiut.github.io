@@ -1,6 +1,6 @@
 'use strict';
 
-import { softNavigate } from './motion.js?v=20261201btt';
+import { softNavigate } from './motion.js?v=20261212nofloat';
 
 /** Prefix for in-site paths when this page lives under /work/. */
 function rootPrefix() {

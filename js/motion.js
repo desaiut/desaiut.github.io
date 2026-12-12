@@ -55,24 +55,6 @@ export function initCounters() {
     });
 }
 
-/** Subtle float-card parallax on wide desktops. */
-export function initParallax() {
-    const floatCards = document.querySelectorAll('.float-card');
-    if (!floatCards.length || window.innerWidth <= 900 || prefersReducedMotion()) return;
-
-    document.addEventListener('mousemove', (e) => {
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
-        const dx = (e.clientX - cx) / cx;
-        const dy = (e.clientY - cy) / cy;
-
-        floatCards.forEach((card, i) => {
-            const depth = (i + 1) * 3;
-            card.style.transform = 'translate(' + (dx * depth) + 'px,' + (dy * depth) + 'px)';
-        });
-    }, { passive: true });
-}
-
 /** Opt into CSS view-transition names for page root when supported. */
 export function initViewTransitions() {
     if (prefersReducedMotion()) return;

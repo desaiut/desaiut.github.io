@@ -1,6 +1,6 @@
 'use strict';
 
-import { prefersReducedMotion, softNavigate } from './motion.js?v=20261201btt';
+import { prefersReducedMotion, softNavigate } from './motion.js?v=20261212nofloat';
 
 /** Scroll progress bar, stage labels, and scrolled-past-hero flag. */
 function initScrollProgress() {
