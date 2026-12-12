@@ -21,7 +21,8 @@ function buildCmdItems() {
         { label: 'resume pdf', href: root + 'Utkarsh-Desai-Resume.pdf', hint: 'Download PDF' },
         { label: 'helm case', href: root + 'work/helm-release-secret.html', hint: 'Case study · Helm secret' },
         { label: 'github', href: 'https://github.com/desaiut', hint: 'Open GitHub' },
-        { label: 'linkedin', href: 'https://www.linkedin.com/in/utkarshhdesai', hint: 'Open LinkedIn' }
+        { label: 'linkedin', href: 'https://www.linkedin.com/in/utkarshhdesai', hint: 'Open LinkedIn' },
+        { label: 'x', href: 'https://x.com/utkarshdesai', hint: 'Open X' }
     ];
 }
 
