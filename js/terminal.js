@@ -1,7 +1,5 @@
 'use strict';
 
-import { prefersReducedMotion } from './motion.js?v=20261212nofloat';
-
 const TERMINAL_COMMANDS = [
     {
         cmd: 'az pipelines run --name helm-microservice-deploy',
@@ -25,44 +23,11 @@ const TERMINAL_COMMANDS = [
     }
 ];
 
-/** Typed terminal cycling in the hero (static first line if reduced motion). */
+/** Static hero terminal line (no typing cycle). */
 export function initTerminal() {
     const cmdEl = document.getElementById('terminalCmd');
     const outEl = document.getElementById('terminalOut');
     if (!cmdEl) return;
-
-    if (prefersReducedMotion()) {
-        cmdEl.textContent = TERMINAL_COMMANDS[0].cmd;
-        if (outEl) outEl.textContent = TERMINAL_COMMANDS[0].out;
-        return;
-    }
-
-    let termIdx = 0;
-    let charIdx = 0;
-    let typing = true;
-
-    function typeTerminal() {
-        const entry = TERMINAL_COMMANDS[termIdx];
-
-        if (typing) {
-            if (charIdx <= entry.cmd.length) {
-                cmdEl.textContent = entry.cmd.slice(0, charIdx);
-                charIdx++;
-                setTimeout(typeTerminal, 35 + Math.random() * 25);
-            } else {
-                typing = false;
-                if (outEl) outEl.textContent = entry.out;
-                setTimeout(() => {
-                    charIdx = 0;
-                    typing = true;
-                    termIdx = (termIdx + 1) % TERMINAL_COMMANDS.length;
-                    if (outEl) outEl.textContent = '';
-                    cmdEl.textContent = '';
-                    typeTerminal();
-                }, 3200);
-            }
-        }
-    }
-
-    typeTerminal();
+    cmdEl.textContent = TERMINAL_COMMANDS[0].cmd;
+    if (outEl) outEl.textContent = TERMINAL_COMMANDS[0].out;
 }

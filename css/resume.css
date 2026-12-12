@@ -28,12 +28,11 @@
     border: 1px solid var(--border-card);
     letter-spacing: .01em;
     cursor: pointer;
-    transition: border-color .2s, color .2s, transform .2s;
+    transition: border-color .2s, color .2s;
 }
 .resume-actions .btn-ghost:hover {
     border-color: var(--border-hi);
     color: var(--text);
-    transform: translateY(-1px);
 }
 
 .resume-page h1 {

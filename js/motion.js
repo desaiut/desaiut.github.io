@@ -1,62 +1,28 @@
 'use strict';
 
+/** Site defaults to reduced motion; keep the hook for callers. */
 export function prefersReducedMotion() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return true;
 }
 
 /**
  * Soft same-document / cross-document view transition when supported.
- * Falls back to an immediate update; never blocks navigation.
+ * With reduced motion as the site default, always apply immediately.
  */
 export function softNavigate(update) {
-    if (prefersReducedMotion() || !document.startViewTransition) {
-        update();
-        return;
-    }
-    try {
-        document.startViewTransition(update);
-    } catch {
-        update();
-    }
+    update();
 }
 
-/** Hero metric counters on first intersect. */
+/** Hero metric counters — set final values immediately (no count-up). */
 export function initCounters() {
-    const counterObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const target = parseInt(el.dataset.count, 10);
-            const suffix = el.dataset.suffix || '';
-
-            if (prefersReducedMotion()) {
-                el.textContent = target + suffix;
-                counterObs.unobserve(el);
-                return;
-            }
-
-            const duration = 1200;
-            const start = performance.now();
-
-            function tick(now) {
-                const elapsed = now - start;
-                const progress = Math.min(elapsed / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = Math.round(target * eased) + suffix;
-                if (progress < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-            counterObs.unobserve(el);
-        });
-    }, { threshold: 0.5 });
-
     document.querySelectorAll('.hm-num[data-count]').forEach(el => {
-        counterObs.observe(el);
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        el.textContent = target + suffix;
     });
 }
 
-/** Opt into CSS view-transition names for page root when supported. */
+/** View-transition opt-in disabled (reduced motion default). */
 export function initViewTransitions() {
-    if (prefersReducedMotion()) return;
-    document.documentElement.classList.add('vt-ready');
+    /* no-op */
 }

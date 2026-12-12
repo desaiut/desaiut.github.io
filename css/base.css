@@ -36,7 +36,7 @@
     --progress-h: 3px;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body {
     font-family: var(--font-body);
     background: var(--bg);
@@ -229,7 +229,7 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     text-decoration: none; letter-spacing: .02em;
     transition: opacity .2s, transform .2s;
 }
-.nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+.nav-cta:hover { opacity: .88; }
 
 .nav-toggle {
     display: none; flex-direction: column; gap: 5px;
@@ -263,7 +263,7 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     transition: opacity .2s, transform .2s;
 }
 .btn-primary svg { width: 14px; height: 14px; }
-.btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+.btn-primary:hover { opacity: .88; }
 .btn-outline {
     display: inline-flex; align-items: center; gap: .4rem;
     padding: .7rem 1.4rem;
@@ -275,7 +275,7 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     letter-spacing: .01em;
     transition: border-color .2s, color .2s, transform .2s;
 }
-.btn-outline:hover { border-color: var(--border-hi); color: var(--text); transform: translateY(-1px); }
+.btn-outline:hover { border-color: var(--border-hi); color: var(--text); }
 .btn-outline svg { width: 14px; height: 14px; }
 
 /* ─── BACK TO TOP ─── */
@@ -327,11 +327,7 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
 }
 
 /* ─── SCROLL REVEAL ─── */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* Soften reveal on already-visible case-study body */
-.case-page .reveal { transition-duration: .55s; }
+.reveal, .exp-item { opacity: 1; transform: none; }
 
 /* No-JS / print: never leave proof-lane content invisible */
 @media (scripting: none) {
@@ -342,46 +338,10 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     .back-to-top { display: none !important; }
 }
 
-/* ─── VIEW TRANSITIONS (soft, optional) ─── */
-@supports (view-transition-name: none) {
-    html.vt-ready {
-        view-transition-name: root;
-    }
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation-duration: .28s;
-        animation-timing-function: ease;
-    }
-    ::view-transition-old(root) {
-        animation-name: vt-fade-out;
-    }
-    ::view-transition-new(root) {
-        animation-name: vt-fade-in;
-    }
-    @keyframes vt-fade-out {
-        to { opacity: 0; }
-    }
-    @keyframes vt-fade-in {
-        from { opacity: 0; }
-    }
-}
-
-/* ─── REDUCED MOTION ─── */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-    html { scroll-behavior: auto; }
-    .terminal-cursor { animation: none; opacity: 1; }
-    .reveal, .exp-item {
-        opacity: 1;
-        transform: none;
-    }
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation: none !important;
-    }
+/* Site defaults to reduced motion (no decorative animation). */
+*, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
 }
 

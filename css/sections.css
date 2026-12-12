@@ -213,10 +213,8 @@
 .exp-item {
     display: grid; grid-template-columns: 5px 1fr;
     gap: 0 1.25rem;
-    opacity: 0; transform: translateY(20px);
-    transition: opacity .6s ease, transform .6s ease;
+    opacity: 1; transform: none;
 }
-.exp-item.visible { opacity: 1; transform: translateY(0); }
 .exp-stripe {
     width: 3px; border-radius: 4px;
     background: var(--border-card);
@@ -516,14 +514,13 @@
     border: 1px solid var(--border-card);
     border-radius: 8px;
     text-align: center;
-    transition: border-color .25s, background .25s, transform .25s;
+    transition: border-color .25s, background .25s;
     cursor: default;
     position: relative;
 }
 .tech-tile:hover {
     border-color: var(--border-hi);
     background: var(--surface-hi);
-    transform: translateY(-2px);
 }
 .tt-icon {
     width: 32px; height: 32px;
@@ -628,7 +625,7 @@
     transition: padding-left .25s ease;
 }
 .channel:hover { padding-left: .5rem; }
-.channel:hover .ch-arr { color: var(--accent); transform: translateX(4px); }
+.channel:hover .ch-arr { color: var(--accent); }
 .ch-icon {
     width: 34px; height: 34px; flex-shrink: 0; border-radius: 7px;
     background: var(--surface); border: 1px solid var(--border-card);

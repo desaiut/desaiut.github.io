@@ -1,6 +1,6 @@
 'use strict';
 
-import { prefersReducedMotion, softNavigate } from './motion.js?v=20261212nofloat';
+import { prefersReducedMotion, softNavigate } from './motion.js?v=20261212dgi22';
 
 /** Scroll progress bar, stage labels, and scrolled-past-hero flag. */
 function initScrollProgress() {
@@ -85,47 +85,10 @@ function cancelRevealFallback() {
     }
 }
 
-/**
- * IntersectionObserver scroll reveals with staggered siblings.
- * Also force-reveals children when a <details> opens — closed details
- * often never (or only partially) fire intersection callbacks.
- */
+/** Show section content immediately (no scroll-reveal motion). */
 function initReveal() {
     cancelRevealFallback();
-
-    if (prefersReducedMotion()) {
-        document.querySelectorAll('.reveal, .exp-item').forEach(showReveal);
-        return;
-    }
-
-    const revealObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const parent = entry.target.parentElement;
-            const siblings = parent
-                ? [...parent.children].filter(el =>
-                    el.classList.contains('reveal') || el.classList.contains('exp-item'))
-                : [];
-            const idx = siblings.indexOf(entry.target);
-            const delay = Math.min(Math.max(idx, 0) * 90, 400);
-            setTimeout(() => showReveal(entry.target), delay);
-            revealObs.unobserve(entry.target);
-        });
-    }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.reveal, .exp-item').forEach(el => {
-        revealObs.observe(el);
-    });
-
-    document.querySelectorAll('details').forEach(details => {
-        details.addEventListener('toggle', () => {
-            if (!details.open) return;
-            details.querySelectorAll('.reveal, .exp-item').forEach(el => {
-                showReveal(el);
-                revealObs.unobserve(el);
-            });
-        });
-    });
+    document.querySelectorAll('.reveal, .exp-item').forEach(showReveal);
 }
 
 /** Career pipeline stage highlight as experience items enter view. */
