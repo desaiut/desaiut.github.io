@@ -8,22 +8,17 @@
     --surface-hi:   #161f2a;
     --surface-card: #131b24;
 
-    --border:       rgba(255,255,255,0.06);
-    --border-hi:    rgba(244,104,0,0.25);
-    --border-card:  rgba(255,255,255,0.08);
+    --border:       rgba(255,255,255,0.045);
+    --border-hi:    rgba(244,104,0,0.18);
+    --border-card:  rgba(255,255,255,0.055);
 
-    /* Accents */
-    --accent:       #f46800;          /* Grafana orange */
-    --accent-dim:   rgba(244,104,0,0.12);
-    --accent-glow:  rgba(244,104,0,0.06);
-    --azure:        #0078d4;
-    --azure-dim:    rgba(0,120,212,0.12);
-    --ocp:          #ee0000;
+    /* Single brand accent (Grafana orange); green stays semantic for status */
+    --accent:       #f46800;
+    --accent-dim:   rgba(244,104,0,0.1);
+    --accent-glow:  rgba(244,104,0,0.04);
     --green:        #73bf69;
-    --green-dim:    rgba(115,191,105,0.12);
-    --amber:        #ffb020;
+    --green-dim:    rgba(115,191,105,0.1);
     --red:          #e24d42;
-    --violet:       #8b5cf6;
 
     /* Text */
     --text:         #e6edf3;
@@ -63,7 +58,7 @@ body {
 .scroll-progress-bar {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--azure), var(--accent), var(--green));
+    background: var(--accent);
     transition: width .08s linear;
 }
 .scroll-stages {
@@ -103,7 +98,7 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     border: 1px solid var(--border-card);
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.55);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
     transform: translateY(-8px) scale(.98);
     transition: transform .2s;
 }
@@ -214,7 +209,6 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
 .nav-status-dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 6px rgba(115,191,105,.6);
 }
 .nav-swatch {
     font-family: var(--font-mono);
@@ -319,7 +313,6 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
     transform: translateY(6px);
     transition: opacity .25s ease, visibility .25s ease, transform .25s ease,
         border-color .2s, color .2s, background .2s;
-    box-shadow: 0 10px 28px rgba(0,0,0,.45);
 }
 .back-to-top.is-visible {
     opacity: 1;
