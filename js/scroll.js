@@ -5,7 +5,6 @@ import { prefersReducedMotion, softNavigate } from './motion.js?v=20261212dgi22'
 /** Scroll progress bar, stage labels, and scrolled-past-hero flag. */
 function initScrollProgress() {
     const scrollBar = document.getElementById('scrollProgress');
-    const stageLabels = document.querySelectorAll('.stage-label');
     const heroSection = document.getElementById('home');
 
     window.addEventListener('scroll', () => {
@@ -15,9 +14,6 @@ function initScrollProgress() {
 
         document.body.classList.toggle('scrolled-past-hero',
             heroSection && window.scrollY > heroSection.offsetHeight * 0.5);
-
-        const idx = Math.min(Math.floor(pct / 25), 3);
-        stageLabels.forEach((el, i) => el.classList.toggle('active', i === idx));
     }, { passive: true });
 }
 
@@ -91,25 +87,6 @@ function initReveal() {
     document.querySelectorAll('.reveal, .exp-item').forEach(showReveal);
 }
 
-/** Career pipeline stage highlight as experience items enter view. */
-function initPipeline() {
-    const pipelineStages = document.querySelectorAll('.pipeline-stage');
-    const expItems = document.querySelectorAll('.exp-item');
-    if (!pipelineStages.length || !expItems.length) return;
-
-    const pipelineObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const idx = [...expItems].indexOf(entry.target);
-            if (idx >= 0) {
-                pipelineStages.forEach((s, i) => s.classList.toggle('active', i === (3 - idx)));
-            }
-        });
-    }, { threshold: 0.4, rootMargin: '-10% 0px -40% 0px' });
-
-    expItems.forEach(el => pipelineObs.observe(el));
-}
-
 /** Fixed bottom-right back-to-top control; visible after scroll. */
 function initBackToTop() {
     const btn = document.getElementById('backToTop');
@@ -142,6 +119,5 @@ export function initScroll() {
     initMobileMenu();
     initSmoothScroll();
     initReveal();
-    initPipeline();
     initBackToTop();
 }

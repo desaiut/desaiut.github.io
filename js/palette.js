@@ -15,7 +15,7 @@ function buildCmdItems() {
         { label: 'about', href: home + '#about', hint: 'About me' },
         { label: 'work', href: home + '#projects', hint: 'Selected work' },
         { label: 'experience', href: home + '#experience', hint: 'Work history' },
-        { label: 'stack', href: home + '#stack', hint: 'Tools & credentials' },
+        { label: 'credentials', href: home + '#stack', hint: 'Certifications & recognition' },
         { label: 'contact', href: home + '#contact', hint: 'Get in touch' },
         { label: 'resume', href: root + 'resume.html', hint: 'Printable résumé' },
         { label: 'resume pdf', href: root + 'Utkarsh-Desai-Resume.pdf', hint: 'Download PDF' },
@@ -66,7 +66,7 @@ export function initPalette() {
             const target = document.querySelector(href);
             if (target) {
                 softNavigate(() => {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    target.scrollIntoView({ behavior: 'auto', block: 'start' });
                     history.pushState(null, '', href);
                 });
             }
