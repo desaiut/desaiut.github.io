@@ -12,18 +12,18 @@
 }
 .sec-heading {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-    font-weight: 800; color: var(--text);
-    line-height: 1.08; letter-spacing: -.025em;
-    margin-bottom: 3rem;
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    font-weight: 700; color: var(--text);
+    line-height: 1.15; letter-spacing: -.02em;
+    margin-bottom: 2.5rem;
 }
 
 /* ─── ABOUT ─── */
 .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
 .about-left .sec-heading { margin-bottom: 1.25rem; }
 .about-body {
-    font-size: .95rem; font-weight: 300; color: var(--text-muted);
-    line-height: 1.85; margin-bottom: 1rem;
+    font-size: .95rem; font-weight: 400; color: var(--text-muted);
+    line-height: 1.75; margin-bottom: 1.15rem;
 }
 .how-i-work {
     margin-top: 1.5rem;
@@ -241,7 +241,7 @@
     font-size: .72rem; color: var(--text-dim); margin-bottom: .75rem;
 }
 .exp-desc {
-    font-size: .86rem; font-weight: 300; color: var(--text-muted);
+    font-size: .86rem; font-weight: 400; color: var(--text-muted);
     line-height: 1.75; margin-bottom: .85rem;
 }
 
@@ -383,7 +383,7 @@
 .case-title {
     font-family: var(--font-display);
     font-size: clamp(1.8rem, 4vw, 2.75rem);
-    font-weight: 800; color: var(--text);
+    font-weight: 700; color: var(--text);
     line-height: 1.08; letter-spacing: -.025em;
     margin-bottom: 1rem; max-width: 720px;
 }
@@ -564,12 +564,12 @@
 .contact-heading {
     font-family: var(--font-display);
     font-size: clamp(1.9rem, 3.8vw, 3rem);
-    font-weight: 800; color: var(--text);
+    font-weight: 700; color: var(--text);
     line-height: .98; letter-spacing: -.03em;
     margin-bottom: .85rem;
 }
 .contact-sub {
-    font-size: .9rem; font-weight: 300; color: var(--text-muted);
+    font-size: .9rem; font-weight: 400; color: var(--text-muted);
     line-height: 1.8; margin-bottom: 1.75rem; max-width: 400px;
 }
 .contact-actions {
@@ -666,7 +666,7 @@
 }
 .ei-icon svg { width: 13px; height: 13px; }
 .ei-title { font-size: .8rem; font-weight: 600; color: var(--text); margin-bottom: .2rem; }
-.ei-desc  { font-size: .74rem; font-weight: 300; color: var(--text-muted); line-height: 1.55; }
+.ei-desc  { font-size: .74rem; font-weight: 400; color: var(--text-muted); line-height: 1.55; }
 
 /* ─── FOOTER ─── */
 .footer { border-top: 1px solid var(--border); padding: 1.4rem 2rem; background: var(--bg); }

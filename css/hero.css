@@ -29,12 +29,12 @@
 
 .hero-name {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 8vw, 6.5rem);
-    font-weight: 800;
-    line-height: .95;
+    font-size: clamp(2.75rem, 7vw, 5.25rem);
+    font-weight: 700;
+    line-height: 1.02;
     letter-spacing: -.03em;
     color: var(--text);
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
 }
 .name-accent { color: var(--accent); }
 
@@ -88,7 +88,7 @@
     font-family: var(--font-mono);
     font-size: .78rem; color: var(--accent);
     letter-spacing: .01em;
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
     padding-left: .75rem;
     border-left: 2px solid var(--accent);
     max-width: 520px;
@@ -96,7 +96,7 @@
 
 .hero-roles {
     display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .65rem;
-    margin-bottom: 2.35rem;
+    margin-bottom: 1.75rem;
 }
 .role-tag {
     font-family: var(--font-mono);
@@ -110,20 +110,20 @@
 .role-sep { display: none; }
 
 .hero-statement {
-    font-size: clamp(.92rem, 1.5vw, 1.05rem);
-    font-weight: 300; color: var(--text-muted);
-    line-height: 1.8; max-width: 620px;
-    margin-bottom: 3.5rem;
-    display: flex; flex-direction: column; gap: 1.2rem;
+    font-size: 1rem;
+    font-weight: 400; color: var(--text-muted);
+    line-height: 1.7; max-width: 540px;
+    margin-bottom: 2.75rem;
+    display: flex; flex-direction: column; gap: .85rem;
 }
 .hero-hook {
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-size: 1.1rem;
     font-weight: 500; color: var(--text);
-    line-height: 1.45; letter-spacing: -.01em;
+    line-height: 1.5; letter-spacing: -.01em;
 }
 .hero-arc {
-    font-size: clamp(.85rem, 1.4vw, .95rem);
-    color: var(--text-muted); line-height: 1.7;
+    font-size: .95rem;
+    color: var(--text-muted); line-height: 1.65;
 }
 .about-hook {
     font-size: 1.02rem; font-weight: 400; color: var(--text);
