@@ -29,9 +29,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=20261202azure">
-    <link rel="stylesheet" href="css/hero.css?v=20261202azure">
-    <link rel="stylesheet" href="css/sections.css?v=20261202azure">
+    <link rel="stylesheet" href="css/base.css?v=20261212nofloat">
+    <link rel="stylesheet" href="css/hero.css?v=20261212nofloat">
+    <link rel="stylesheet" href="css/sections.css?v=20261212nofloat">
     <!--
       Progressive enhancement: .reveal / .exp-item start hidden for motion.
       ES modules cannot load over file:// (CORS). If modules don't boot,
@@ -138,41 +138,6 @@
                     <text class="topo-label" x="1000" y="423" text-anchor="middle" dominant-baseline="middle">Jaeger</text>
                 </svg>
             </div>
-
-            <!-- Sparkline metric cards -->
-            <div class="float-card fc1">
-                <div class="fc-header">
-                    <span class="fc-label">MTTR</span>
-                    <span class="fc-status ok">OK</span>
-                </div>
-                <span class="fc-value">↓ 25%</span>
-                <svg class="sparkline" viewBox="0 0 120 28" preserveAspectRatio="none">
-                    <polyline class="line-green area" points="0,24 20,22 40,18 60,14 80,10 100,6 120,4 120,28 0,28"/>
-                    <polyline class="line-green" points="0,24 20,22 40,18 60,14 80,10 100,6 120,4"/>
-                </svg>
-            </div>
-            <div class="float-card fc2">
-                <div class="fc-header">
-                    <span class="fc-label">Automation runs</span>
-                    <span class="fc-status ok">OK</span>
-                </div>
-                <span class="fc-value">30× faster</span>
-                <svg class="sparkline" viewBox="0 0 120 28" preserveAspectRatio="none">
-                    <polyline class="line-orange area" points="0,26 20,24 40,20 60,14 80,8 100,4 120,2 120,28 0,28"/>
-                    <polyline class="line-orange" points="0,26 20,24 40,20 60,14 80,8 100,4 120,2"/>
-                </svg>
-            </div>
-            <div class="float-card fc3">
-                <div class="fc-header">
-                    <span class="fc-label">SLA</span>
-                    <span class="fc-status ok">OK</span>
-                </div>
-                <span class="fc-value">99.99%</span>
-                <svg class="sparkline" viewBox="0 0 120 28" preserveAspectRatio="none">
-                    <polyline class="line-green area" points="0,6 20,5 40,6 60,5 80,4 100,5 120,4 120,28 0,28"/>
-                    <polyline class="line-green" points="0,6 20,5 40,6 60,5 80,4 100,5 120,4"/>
-                </svg>
-            </div>
         </div>
 
         <div class="hero-inner">
@@ -233,6 +198,10 @@
                 <div class="hm">
                     <span class="hm-num" data-count="10" data-suffix="h">0</span>
                     <span class="hm-label">Toil cut / week</span>
+                </div>
+                <div class="hm">
+                    <span class="hm-num">99.99<small>%</small></span>
+                    <span class="hm-label">SLA target</span>
                 </div>
                 <div class="hm">
                     <span class="hm-num" data-count="6" data-suffix="×">0</span>
@@ -995,6 +964,6 @@
         <span>top</span>
     </button>
 
-    <script type="module" src="js/main.js?v=20261202hello"></script>
+    <script type="module" src="js/main.js?v=20261212nofloat"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 'use strict';
 
-import { prefersReducedMotion } from './motion.js?v=20261201btt';
+import { prefersReducedMotion } from './motion.js?v=20261212nofloat';
 
 const TERMINAL_COMMANDS = [
     {
