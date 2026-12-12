@@ -390,7 +390,6 @@ body.scrolled-past-hero .scroll-stages { opacity: 1; }
         transition-duration: 0.01ms !important;
     }
     html { scroll-behavior: auto; }
-    .topo-line { animation: none; }
     .terminal-cursor { animation: none; opacity: 1; }
     .reveal, .exp-item {
         opacity: 1;
