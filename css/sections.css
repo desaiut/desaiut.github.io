@@ -149,7 +149,7 @@
 .ps-key { font-family: var(--font-mono); font-size: .68rem; color: var(--text-dim); font-weight: 500; white-space: nowrap; }
 .ps-val { font-family: var(--font-mono); font-size: .72rem; color: var(--text-muted); text-align: right; }
 .ps-val.highlight { color: var(--accent); font-weight: 600; }
-.ps-val.in-prog { color: var(--amber); }
+.ps-val.in-prog { color: var(--accent); opacity: .85; }
 .profile-domains {
     padding: .9rem 1.4rem 1.4rem;
     display: flex; flex-wrap: wrap; gap: .35rem;
@@ -159,12 +159,11 @@
     font-size: .65rem; font-weight: 500;
     color: var(--text-muted);
     background: var(--surface-hi);
-    border: 1px solid var(--border-card);
     border-radius: 3px; padding: 2px 7px;
     letter-spacing: .02em;
-    transition: border-color .2s, color .2s;
+    transition: color .2s;
 }
-.domain-tag:hover { border-color: var(--border-hi); color: var(--accent); }
+.domain-tag:hover { color: var(--accent); }
 
 /* ─── CAREER PIPELINE ─── */
 .career-pipeline {
@@ -197,7 +196,6 @@
 .pipeline-stage.active .pipeline-dot {
     background: var(--accent);
     border-color: var(--accent);
-    box-shadow: 0 0 10px rgba(244,104,0,.4);
 }
 .pipeline-year {
     font-family: var(--font-mono);
@@ -313,15 +311,13 @@
     font-size: .64rem; font-weight: 500;
     color: var(--text-dim);
     background: var(--surface-hi);
-    border: 1px solid var(--border);
     border-radius: 3px; padding: 2px 6px;
     letter-spacing: .02em;
-    transition: color .2s, border-color .2s;
+    transition: color .2s;
     cursor: default;
 }
 .tech-chips span:hover {
     color: var(--text-muted);
-    border-color: var(--border-hi);
 }
 
 /* ─── PROJECTS ─── */
@@ -380,10 +376,10 @@
     color: var(--text-muted);
     margin: 0;
 }
-.code-block .kw { color: var(--violet); }
-.code-block .str { color: var(--green); }
+.code-block .kw { color: var(--accent); }
+.code-block .str { color: var(--text); }
 .code-block .cm { color: var(--text-dim); }
-.code-block .fn { color: var(--azure); }
+.code-block .fn { color: var(--text-muted); }
 .project-tags {
     display: flex; flex-wrap: wrap; gap: .3rem;
     padding: .75rem 1.25rem 1.1rem;
@@ -393,7 +389,6 @@
     font-family: var(--font-mono);
     font-size: .62rem; color: var(--text-dim);
     background: var(--surface-hi);
-    border: 1px solid var(--border);
     border-radius: 3px; padding: 2px 6px;
 }
 .project-more {
@@ -413,7 +408,7 @@
     padding: calc(var(--nav-h) + var(--progress-h) + 3rem) 0 2.5rem;
     border-bottom: 1px solid var(--border);
     background:
-        radial-gradient(ellipse 60% 50% at 20% 0%, rgba(244,104,0,0.06) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 20% 0%, rgba(244,104,0,0.035) 0%, transparent 55%),
         var(--bg);
 }
 .case-crumb {
@@ -552,8 +547,8 @@
     letter-spacing: .03em; text-transform: uppercase;
 }
 .tech-badge.prod { color: var(--green); background: var(--green-dim); }
-.tech-badge.cert { color: var(--azure); background: var(--azure-dim); }
-.tech-badge.learn { color: var(--amber); background: rgba(255,176,32,0.12); }
+.tech-badge.cert { color: var(--accent); background: var(--accent-dim); }
+.tech-badge.learn { color: var(--text-muted); background: var(--surface); }
 
 .tech-tile[data-tip]:hover::after {
     content: attr(data-tip);
@@ -599,9 +594,9 @@
 .ci-dot {
     width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px;
 }
-.ci-earned { background: var(--green); box-shadow: 0 0 5px rgba(115,191,105,.4); }
-.ci-prog   { background: var(--amber); box-shadow: 0 0 5px rgba(255,176,32,.35); }
-.ci-award  { background: var(--accent); box-shadow: 0 0 5px rgba(244,104,0,.4); }
+.ci-earned { background: var(--green); }
+.ci-prog   { background: var(--accent); opacity: .65; }
+.ci-award  { background: var(--accent); }
 .ci-name { font-size: .78rem; color: var(--text); line-height: 1.35; margin-bottom: .12rem; }
 .ci-meta {
     font-family: var(--font-mono);

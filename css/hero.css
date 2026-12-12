@@ -18,7 +18,7 @@
 }
 .bg-gradient-radial {
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse 70% 55% at 55% 15%, rgba(244,104,0,0.05) 0%, transparent 55%);
+    background: radial-gradient(ellipse 70% 55% at 55% 15%, rgba(244,104,0,0.03) 0%, transparent 55%);
 }
 
 .hero-inner {
@@ -41,17 +41,10 @@
 .status-dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 8px rgba(115,191,105,.6);
-    animation: badge-pulse 2.5s ease-in-out infinite;
     flex-shrink: 0;
 }
 .status-ok { color: var(--green); }
 .status-sep { color: var(--text-dim); opacity: .5; }
-
-@keyframes badge-pulse {
-    0%,100% { box-shadow: 0 0 6px rgba(115,191,105,.6); }
-    50%      { box-shadow: 0 0 12px rgba(115,191,105,.9); }
-}
 
 .hero-name {
     font-family: var(--font-display);
@@ -72,7 +65,6 @@
     overflow: hidden;
     margin-bottom: 1.25rem;
     max-width: 520px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
 }
 .terminal-bar {
     display: flex; align-items: center; gap: .45rem;
@@ -131,7 +123,6 @@
     font-size: .72rem; font-weight: 500;
     color: var(--text-muted);
     background: var(--surface);
-    border: 1px solid var(--border-card);
     border-radius: 4px;
     padding: 3px 8px;
     letter-spacing: .02em;
