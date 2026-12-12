@@ -2,9 +2,9 @@
 
 import { initEmail } from './email.js?v=20261202hello';
 import { initSwatch } from './swatch.js?v=20261212dgi20';
-import { initScroll } from './scroll.js?v=20261212dgi24';
+import { initScroll } from './scroll.js?v=20261212dgi25';
 import { initTerminal } from './terminal.js?v=20261212dgi22';
-import { initPalette } from './palette.js?v=20261212dgi24';
+import { initPalette } from './palette.js?v=20261212dgi25';
 import { initCounters, initViewTransitions } from './motion.js?v=20261212dgi22';
 
 initEmail();
