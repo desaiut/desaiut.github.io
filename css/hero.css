@@ -1,8 +1,10 @@
 /* ─── QUIET HERO ─── */
+/* Do not force 100vh: a sparse intro + min-height viewport leaves a large
+   empty band before // about (reads as a "missing" hero when scrolled). */
 .hero {
     position: relative;
-    min-height: calc(100vh - var(--topbar-h));
-    padding: clamp(3.5rem, 10vh, 6.5rem) 0 4rem;
+    min-height: 0;
+    padding: clamp(1.75rem, 4vh, 2.75rem) 0 2.5rem;
 }
 
 /* Align with .topbar-inner so the column shares the wordmark's left edge */
@@ -188,8 +190,8 @@
 
 @media (max-width: 640px) {
     .hero {
-        padding: 2.5rem 0 3.5rem;
-        min-height: auto;
+        padding: 1.5rem 0 2rem;
+        min-height: 0;
     }
 
     .hero-frame {
@@ -199,14 +201,14 @@
     .hero-photo {
         width: 4.75rem;
         height: 4.75rem;
-        margin-bottom: 1.4rem;
-    }
-
-    .hero-role {
         margin-bottom: 1.25rem;
     }
 
+    .hero-role {
+        margin-bottom: 1.1rem;
+    }
+
     .hero-copy {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.25rem;
     }
 }
