@@ -29,9 +29,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/base.css?v=20261213arc">
-    <link rel="stylesheet" href="css/hero.css?v=20261213arc">
-    <link rel="stylesheet" href="css/sections.css?v=20261213arc">
+    <link rel="stylesheet" href="css/base.css?v=20261213role">
+    <link rel="stylesheet" href="css/hero.css?v=20261213role">
+    <link rel="stylesheet" href="css/sections.css?v=20261213role">
     <!--
       Progressive enhancement: .reveal / .exp-item start hidden for motion.
       ES modules cannot load over file:// (CORS). If modules don't boot,
@@ -101,14 +101,22 @@
             <div class="hero-column">
                 <img
                     class="hero-photo"
-                    src="assets/profile.jpg?v=20261213arc"
+                    src="assets/profile.jpg?v=20261213role"
                     width="480"
                     height="480"
                     alt="Portrait of Utkarsh Desai"
                     decoding="async"
                 >
                 <h1 class="hero-name">Utkarsh Desai</h1>
-                <p class="hero-role">SRE / Cloud Engineering</p>
+                <p class="hero-role" aria-live="polite" aria-atomic="true">
+                    <button type="button" class="role-swap" id="roleSwap" aria-label="Change role word">
+                        <span class="role-swap-slot">
+                            <span class="role-swap-sizer" aria-hidden="true">Reliability</span>
+                            <span class="role-swap-word" id="roleWord">SRE</span>
+                        </span><span class="role-swap-star" aria-hidden="true">*</span>
+                    </button>
+                    <span class="role-swap-suffix"> Engineer</span>
+                </p>
                 <div class="hero-copy">
                     <p>I practice Cloud Engineering for reliability — boring, repeatable ops on Azure and OpenShift.</p>
                     <p>Twelve years in Canadian banking tech, focused on reliability across Azure, OpenShift, and observability, after earlier roles as tech lead for branch support operations and application support on cheque and clearing processing.</p>
@@ -688,6 +696,6 @@
         <span>top</span>
     </button>
 
-    <script type="module" src="js/main.js?v=20261213arc"></script>
+    <script type="module" src="js/main.js?v=20261213role"></script>
 </body>
 </html>

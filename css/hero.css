@@ -51,6 +51,85 @@
     margin: 0 0 1.5rem;
 }
 
+/* Click-to-cycle starred role word (Marc-style affordance) */
+.role-swap {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    border-radius: 2px;
+    vertical-align: baseline;
+    transition: color 0.15s ease;
+}
+.role-swap:hover,
+.role-swap:focus-visible {
+    color: var(--accent);
+}
+.role-swap:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.role-swap-slot {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+    text-align: left;
+}
+.role-swap-sizer {
+    visibility: hidden;
+    display: inline-block;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+}
+.role-swap-word {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    display: inline-block;
+    will-change: opacity, transform;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.role-swap-word.is-out {
+    opacity: 0;
+    transform: translateY(-0.28em);
+}
+.role-swap-word.is-in {
+    opacity: 0;
+    transform: translateY(0.28em);
+    transition: none;
+}
+.role-swap-star {
+    font-size: 0.72em;
+    vertical-align: super;
+    line-height: 0;
+    margin-left: 0.02em;
+    color: var(--accent);
+    opacity: 0.85;
+}
+.role-swap-suffix {
+    white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-swap,
+    .role-swap-word {
+        transition: none;
+    }
+    .role-swap-word.is-out,
+    .role-swap-word.is-in {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .hero-copy {
     display: flex;
     flex-direction: column;

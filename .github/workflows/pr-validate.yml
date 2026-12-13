@@ -85,6 +85,7 @@ jobs:
           check "css/sections.css"
           check "css/resume.css"
           check "js/main.js"
+          check "js/role.js"
           check "assets/icons/microsoftazure.svg"
           check "assets/icons/azuredevops.svg"
 
