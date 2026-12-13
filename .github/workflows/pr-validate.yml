@@ -94,3 +94,10 @@ jobs:
             exit 1
           fi
           echo "All key assets present."
+
+          # Quiet hero must not force a full-viewport empty band before // about.
+          if grep -nE 'min-height[[:space:]]*:[[:space:]]*[^;]*100vh' css/hero.css; then
+            echo "::error file=css/hero.css::Hero must not use 100vh min-height (creates empty gap)."
+            exit 1
+          fi
+          echo "OK  hero.css avoids 100vh min-height"
