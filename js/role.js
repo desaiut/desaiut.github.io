@@ -10,7 +10,8 @@ function prefersReducedMotion() {
 export function initRoleSwap() {
     const btn = document.getElementById('roleSwap');
     const wordEl = document.getElementById('roleWord');
-    if (!btn || !wordEl) return;
+    const liveEl = btn && btn.querySelector('.role-swap-live');
+    if (!btn || !wordEl || !liveEl) return;
 
     let index = Math.max(0, WORDS.indexOf(wordEl.textContent.trim()));
     let busy = false;
@@ -26,13 +27,13 @@ export function initRoleSwap() {
         const enter = () => {
             if (settled) return;
             settled = true;
-            wordEl.removeEventListener('transitionend', onOutEnd);
+            liveEl.removeEventListener('transitionend', onOutEnd);
             setWord(next);
-            wordEl.classList.remove('is-out');
-            wordEl.classList.add('is-in');
-            void wordEl.offsetWidth;
+            liveEl.classList.remove('is-out');
+            liveEl.classList.add('is-in');
+            void liveEl.offsetWidth;
             requestAnimationFrame(() => {
-                wordEl.classList.remove('is-in');
+                liveEl.classList.remove('is-in');
                 window.setTimeout(() => {
                     busy = false;
                 }, 240);
@@ -40,14 +41,14 @@ export function initRoleSwap() {
         };
 
         const onOutEnd = (ev) => {
-            if (ev.target !== wordEl) return;
+            if (ev.target !== liveEl) return;
             if (ev.propertyName && ev.propertyName !== 'opacity') return;
             enter();
         };
 
-        wordEl.classList.remove('is-in');
-        wordEl.classList.add('is-out');
-        wordEl.addEventListener('transitionend', onOutEnd);
+        liveEl.classList.remove('is-in');
+        liveEl.classList.add('is-out');
+        liveEl.addEventListener('transitionend', onOutEnd);
         window.setTimeout(enter, 280);
     }
 

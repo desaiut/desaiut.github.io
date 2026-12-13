@@ -88,7 +88,8 @@
     pointer-events: none;
     user-select: none;
 }
-.role-swap-word {
+/* Live word+star sit left in the reserved slot so "*" stays glued to the word. */
+.role-swap-live {
     position: absolute;
     left: 0;
     top: 0;
@@ -97,22 +98,25 @@
     will-change: opacity, transform;
     transition: opacity 0.22s ease, transform 0.22s ease;
 }
-.role-swap-word.is-out {
+.role-swap-live.is-out {
     opacity: 0;
     transform: translateY(-0.28em);
 }
-.role-swap-word.is-in {
+.role-swap-live.is-in {
     opacity: 0;
     transform: translateY(0.28em);
     transition: none;
 }
+.role-swap-word {
+    white-space: nowrap;
+}
 .role-swap-star {
-    font-size: 0.72em;
+    font-size: 0.78em;
     vertical-align: super;
     line-height: 0;
-    margin-left: 0.02em;
+    margin-left: 0.04em;
     color: var(--accent);
-    opacity: 0.85;
+    opacity: 0.9;
 }
 .role-swap-suffix {
     white-space: pre;
@@ -120,11 +124,11 @@
 
 @media (prefers-reduced-motion: reduce) {
     .role-swap,
-    .role-swap-word {
+    .role-swap-live {
         transition: none;
     }
-    .role-swap-word.is-out,
-    .role-swap-word.is-in {
+    .role-swap-live.is-out,
+    .role-swap-live.is-in {
         opacity: 1;
         transform: none;
     }
