@@ -25,6 +25,10 @@
     font-size: .95rem; font-weight: 400; color: var(--text-muted);
     line-height: 1.75; margin-bottom: 1.15rem;
 }
+.about-hook {
+    font-size: 1.02rem; font-weight: 400; color: var(--text);
+    line-height: 1.65;
+}
 .how-i-work {
     margin-top: 1.5rem;
     padding: 1rem 1.15rem;
@@ -676,20 +680,10 @@
 @media (max-width: 860px) {
     .about-layout   { grid-template-columns: 1fr; gap: 2.5rem; }
     .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-    .hero-roles { margin-bottom: 1.65rem; }
-    .hero-statement { margin-bottom: 2.5rem; gap: .9rem; }
 }
 @media (max-width: 640px) {
     .nav-links, .nav-swatch, .nav-kbd { display: none; }
     .nav-toggle { display: flex; }
-    .hero-inner { padding: 2rem 1.25rem 3.5rem; }
-    .hero-terminal { max-width: 100%; }
-    .hero-philosophy { margin-bottom: 1.35rem; }
-    .hero-roles { margin-bottom: 1.5rem; gap: .45rem .55rem; }
-    .hero-statement { margin-bottom: 2.25rem; }
-    .hero-metrics { border-radius: 6px; margin-bottom: 2rem; }
-    .hm { padding: .75rem .85rem; }
-    .hm-num { font-size: 1.3rem; }
     .section { padding: 4rem 0; }
     .container { padding: 0 1.25rem; }
     .exp-item { grid-template-columns: 3px 1fr; gap: 0 .85rem; }

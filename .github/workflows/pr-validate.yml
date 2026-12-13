@@ -79,6 +79,7 @@ jobs:
           check "Utkarsh-Desai-Resume.pdf"
           check "og-card.png"
           check "assets/favicon.svg"
+          check "assets/profile.jpg"
           check "css/base.css"
           check "css/hero.css"
           check "css/sections.css"
